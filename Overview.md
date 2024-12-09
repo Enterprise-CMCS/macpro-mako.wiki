@@ -1,6 +1,6 @@
-### The 10,000ft view
 
-#### Overview
+
+#### The 10,000ft View
 
 The macpro-mako project is a redesign of MACPRO Onemac. The mission to be a modern submission and review portal for select CMS data remains the same, but the architecture is different in some important ways.
 Architecture

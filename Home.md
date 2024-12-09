@@ -1,8 +1,8 @@
-<h1>MAKO</h1>
+**MAKO**
 
-<h3>A new project by the CMS MACPRO Platform Team.</h2>
+**A new project by the CMS MACPRO Platform Team.**
 
-<h4>Welcome!</h4>
+Welcome!
 
 The macpro-mako project, a.k.a. MAKO, a.k.a. Micro, is a redesign of MACPRO Onemac. The mission to be a modern submission and review portal for select CMS data remains the same, but the architecture is different in some important ways.
 

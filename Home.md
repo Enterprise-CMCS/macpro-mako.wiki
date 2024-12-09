@@ -1,6 +1,6 @@
 # MAKO
 
-### A new project by the CMS MACPRO platform team.
+### A new project by the CMS MACPRO Platform Team.
 
 #### Welcome!
 

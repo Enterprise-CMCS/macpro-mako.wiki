@@ -90,3 +90,89 @@ The data service deploys our OpenSearch data layer and supporting infrastructure
 ### Detail
 
 OpenSearch, Amazon’s managed Elasticsearch offering, was selected as the data layer tech.
+
+## email
+
+### Summary
+
+The email service deploys the lambdas, SNS topics, and Configuration Sets needed to send email.
+
+### Detail
+
+AWS SES is an account-wide service for basic sending and receiving of email. By creating lambdas to build the emails and sending the email with a branch-specific configuration set, we can follow the events of email sending and take action based on those events.
+
+#### Secrets Manager
+
+The workflow will not successfully deploy unless the emailAddressLookup object is defined:
+
+Named {project}/default/emailAddressLookup or {project}/{stage}/emailAddressLookup {
+“sourceEmail”:”"CMS MACPro no-reply" [spa-reply@cms.hhs.gov](mailto:spa-reply@cms.hhs.gov)”, “osgEmail”:”"OSG" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com)”, “chipInbox”:”"CHIP Inbox" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com)”, “chipCcList”:”"CHIP CC 1" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com);"CHIP CC 2" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com)”, “dpoEmail”:”"DPO Action" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com)”, “dmcoEmail”:”"DMCO Action" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com)”, “dhcbsooEmail”:”"DHCBSOO Action" [mako.stateuser@gmail.com](mailto:mako.stateuser@gmail.com)” }
+
+These values are set during deployment as environment variables on the lambda. You can edit these values in the AWS Console on the Lambda configuration tab.
+
+LAUCH NOTE!!! The defined email addresses have been stored as om/default/emailAddressLookup in the production account, with om/production/emailAddressLookup overwriting those email addresses with the test email addresses. Delete the om/production/emailAddressLookup before the real launch deploy (you can also edit the environment variables after the lambda is built).
+
+#### Test accounts
+
+There are gmail accounts created to facilitate email testing. Please contact a MACPro team member for access to these inboxes. At this time, there is only one available email inbox.
+
+* mako.stateuser@gmail.com - a state user account - does have an associated OneMAC login
+
+#### Templates
+
+The email services uses the serverless-ses-template plugin to manage the email templates being used for each stage. To edit the templates, edit index.js in ./ses-email-templates. Each template configuration object requires:
+
+* name: the template name (note, the stage name is appended to this during deployment so branch templates remain unique to that stage). At this time, the naming standard for email templates is based on the event details. Specifically, the action and the authority values from the decoded event. If action is not included in the event data, “new-submission” is 
+* subject: the subject line of the email, may contain replacement values using .
+* html: the email body in html, may contain replacement values using .
+* text: the email body in text, may contain replacement values using .
+
+Email Sending Service with AWS CDK
+
+This guide provides an overview and implementation of a robust email sending service using AWS Cloud Development Kit (CDK). The service includes features such as dedicated IP pools, configuration sets, verified email identities, and monitoring through SNS topics.
+
+## UI
+
+### Overview
+
+This service deploys a static web application to an S3 bucket with a CloudFront distribution in front of it for CDN caching and performance optimization. The template uses the serverless framework and includes several plugins to help with deployment and configuration.
+
+### Configuration
+
+The custom section defines some custom variables, including the project name, stage, region, and CloudFormation termination protection for specific stages. The s3Sync section defines the S3 bucket to which the files will be synced, the local directory where the files will be found, and whether to delete removed files.
+
+The cloudfrontInvalidate section invalidates the CloudFront distribution cache by specifying the distribution ID and the items to invalidate. The scripts section defines a script to set environment variables during deployment, which are used to specify the API region and URL.
+
+The provider section configures the runtime environment for the Lambda functions, the AWS region, and stack tags. It does not include any IAM configuration since no Lambda functions are defined.
+
+This template is mainly focused on deploying the static web application to S3 and configuring the CloudFront distribution to serve the content. The environment variables set in the scripts section are used by the application to connect to the backend API.
+
+### Scripts
+
+There are three npm scripts that are defined in the package.json file of a project. These scripts are used to automate certain development tasks related to the project.
+
+1. `dev`: This script runs the Vite development server. Vite is a build tool that enables fast development by providing a development server that reloads the browser quickly whenever changes are made to the code. When the dev script is run, Vite starts the development server and serves the project files on a local web server. The output of this script will typically be a URL that can be opened in a web browser to access the development server.
+
+2. `build`: This script builds the project for production. This script first runs the TypeScript compiler (tsc) to compile the TypeScript code to JavaScript. After that, the Vite build tool is run to bundle the code and assets for production. The output of this script will typically be a set of static files that can be deployed to a web server.
+
+3. `preview`: This script starts a Vite server that serves the production build of the project on a local web server. This is useful for testing the production build locally before deploying it to a web server. When this script is run, Vite starts the production server and serves the project files on a local web server. The output of this script will typically be a URL that can be opened in a web browser to access the production server.
+
+## UI Infra
+
+### Summary
+
+This service provides the appropriate infrastructure for the UI application running on AWS. It creates several resources including an S3 bucket, a bucket policy, a logging bucket, a logging bucket policy, and an IAM role with permissions.
+
+### Details
+
+* AWS IAM role with permissions for CloudWatch logs and an IAM boundary policy.
+* Serverless plugins to help with deploying and managing the infrastructure.
+* Configuration settings for different stages of the infrastructure, including DNS record, CloudFront domain name, and certificates.
+* A set of resources to be created, including S3 buckets for hosting the UI, logging, and their policies.
+
+### Resources
+
+* An S3 bucket with server-side encryption and the ability to serve static web content.
+* A bucket policy that allows access to the bucket from an AWS CloudFront distribution using an Origin Access Identity (OAI).
+* An S3 bucket for CloudFront access logs with server-side encryption and an access policy that allows AWS root account to write logs.
+* A conditional statement for DNS record creation and a conditional statement for CloudFront distribution creation.

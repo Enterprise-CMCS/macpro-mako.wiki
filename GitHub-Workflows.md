@@ -141,9 +141,9 @@ This GitHub workflow deploys an application to AWS and performs various tests an
      * Needs: deploy
      * Environment: `STAGE_NAME`
      * Steps:
-            Checkout the source code
-            Use the `aws-actions/configure-aws-credentials` action to configure AWS credentials
-            Use the `stelligent/cfn_nag` action to perform a static analysis of the AWS CloudFormation templates
+         * Checkout the source code
+         * Use the `aws-actions/configure-aws-credentials` action to configure AWS credentials
+         * Use the `stelligent/cfn_nag` action to perform a static analysis of the AWS CloudFormation templates
   5. **resources**:
      * **Runs on**: Ubuntu 20.04
      * **Needs**: deploy

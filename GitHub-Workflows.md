@@ -115,7 +115,7 @@ This GitHub workflow deploys an application to AWS and performs various tests an
   * `contents`: write
   * `issues`: write
   * `pull-requests`: write
-* Jobs:
+* **Jobs**:
   1. **init**:
      * **Runs on**: Ubuntu 20.04
      * **Steps**:
@@ -129,22 +129,22 @@ This GitHub workflow deploys an application to AWS and performs various tests an
         * Use the `aws-actions/configure-aws-credentials` action to configure AWS credentials
         * Deploy the application using the run deploy command
   3. **test**:
-            Runs on: Ubuntu 20.04
-            Needs: deploy
-            Environment: STAGE_NAME
-            Steps:
+     * **Runs on**: Ubuntu 20.04
+     * **Needs**: deploy
+     * **Environment**: `STAGE_NAME`
+     * **Steps**:
+        * Checkout the source code
+        * Use the `aws-actions/configure-aws-credentials` action to configure AWS credentials
+        * Run automated tests using the run test command
+  4. **cfn-nag**:
+     * Runs on: Ubuntu 20.04
+     * Needs: deploy
+     * Environment: `STAGE_NAME`
+     * Steps:
             Checkout the source code
             Use the `aws-actions/configure-aws-credentials` action to configure AWS credentials
-            Run automated tests using the run test command
-        cfn-nag:
-            Runs on: Ubuntu 20.04
-            Needs: deploy
-            Environment: STAGE_NAME
-            Steps:
-            Checkout the source code
-            Use the aws-actions/configure-aws-credentials action to configure AWS credentials
-            Use the stelligent/cfn_nag action to perform a static analysis of the AWS CloudFormation templates
-        resources:
-            Runs on: Ubuntu 20.04
-            Needs: deploy
-            **
+            Use the `stelligent/cfn_nag` action to perform a static analysis of the AWS CloudFormation templates
+  5. **resources**:
+     * **Runs on**: Ubuntu 20.04
+     * **Needs**: deploy
+     * **

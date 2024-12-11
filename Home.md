@@ -21,5 +21,5 @@ On the user-facing side of things, the frontend is built with [React](https://re
 
 #### Contributions to the Wiki
 
-This Wiki is still a work in progress. If you have extra time, you're more than welcome to contribute!
+Given the ever-evolving specifications of an active project, this Wiki is always a work in progress. If you have extra time, you're more than welcome to contribute!
 

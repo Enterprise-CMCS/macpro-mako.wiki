@@ -8,7 +8,7 @@
 
 `macpro-mako` is built around a software pattern known as Command Query Responsibility Segregation ([CQRS](https://www.confluent.io/learn/cqrs/)), where reading and writing submissions are handled by separate systems:
 
-- **Write**: Data is written to Kafka in form of events.
+- **Write**: Data is written to [Kafka](https://kafka.apache.org/documentation/#gettingStarted) in form of events.
 - **Read**: Data is read from [AWS OpenSearch](https://docs.aws.amazon.com/opensearch-service/).
 
 The endpoints are "serverless," relying on [AWS Lambdas](https://docs.aws.amazon.com/lambda), and the infrastructure is provisioned by [AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/home.html) (Cloud Development Kit). 

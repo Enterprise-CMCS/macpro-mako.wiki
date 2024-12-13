@@ -17,5 +17,5 @@ We prioritize **asynchronous communication** to accommodate our team distributed
 
 #### Flexibility and Conflicts
 
-While core hours provide a window for synchronous collaboration, we understand personal demands and flexibility. Team members should communicate any exceptions or time conflicts in advance to ensure smooth collaboration.
+Core hours enable synchronous collaboration, but personal demands don’t always align with work schedules. Team members should proactively communicate any conflicts to keep things running smoothly.
 

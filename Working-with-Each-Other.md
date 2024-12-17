@@ -7,6 +7,10 @@ During core hours, team members are expected to:
 - Attend meetings
 - Be available for huddles or team programming sessions
 
+#### Flexibility and Conflicts
+
+Core hours enable synchronous collaboration, but personal demands don’t always align with work schedules. Team members should proactively communicate any conflicts to keep things running smoothly.
+
 ---
 
 ### Communication
@@ -15,7 +19,5 @@ We prioritize **asynchronous communication** to accommodate our team distributed
 - Slack: Most discussions happen in Slack. Use specific channels for updates, announcements, and roadblock discussions. When a problem needs quick resolution, huddles are an effective way to collaborate in real time.
 - Pull Requests (PRs): Code reviews are our primary method for discussing, refining, and approving code changes. Share feedback constructively, and be mindful of your tone to encourage positive collaboration. If a comment is likely to lead to an extended discussion, consider moving the conversation to Slack or a huddle for a more immediate feedback loop. 
 
-#### Flexibility and Conflicts
 
-Core hours enable synchronous collaboration, but personal demands don’t always align with work schedules. Team members should proactively communicate any conflicts to keep things running smoothly.
 

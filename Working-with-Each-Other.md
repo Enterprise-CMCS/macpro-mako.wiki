@@ -36,6 +36,8 @@ The codebase uses [Prettier](https://prettier.io/) and [ESLint](https://eslint.o
 
 Team members should aim to submit PRs that are free from ESLint warnings or errors. ESLint errors will automatically fail the PR.
 
+Team members are welcome to suggest modifications to the current ESLint and/or Prettier configurations.
+
 **Adding New Rules**
 
 If you'd like to propose a new ESLint rule (e.g., should boolean variables adhere to a naming convention?) or update existing configurations:

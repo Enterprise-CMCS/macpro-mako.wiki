@@ -41,6 +41,6 @@ Team members should aim to submit PRs that are free from ESLint warnings or erro
 If you'd like to propose a new ESLint rule (e.g., should boolean variables adhere to a naming convention?) or update existing configurations:
 
 1. Discuss it with the team to ensure alignment and avoid disruptions.
-2. Once approved, update the ESLint configuration and include the new rule in code reviews.
+2. Once approved, update the [ESLint configuration](https://github.com/Enterprise-CMCS/macpro-mako/blob/main/eslint.config.mjs) and include the new rule in code reviews.
 
 

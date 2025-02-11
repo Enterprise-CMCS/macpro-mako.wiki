@@ -38,7 +38,7 @@ Branches should be deleted after merging with `main`, so there should generally 
 
 ## Open Pull Request
 
-Once you've completed the story, create a Pull Request in GitHub to merge your branch into `main`. Follow the Pull Request template for the description. **Important:** Pull Request titles should follow the [[semantic commit message](https://semantic-release.gitbook.io/semantic-release#commit-message-format)](https://semantic-release.gitbook.io/semantic-release#commit-message-format) convention, as this will automatically generate release notes.
+Once you've completed the story, create a Pull Request in GitHub to merge your branch into `main`. Follow the Pull Request template for the description. **Important:** Pull Request titles should follow the [semantic commit message](https://semantic-release.gitbook.io/semantic-release#commit-message-format) convention, as this will automatically generate release notes. 
 
 Update the story status to **In Review**.
 
@@ -84,7 +84,9 @@ Once corrections are made, re-submit for PO approval.
 
 ## Merge Pull Request & Deploy
 
-Once all required approvals are received, merge your Pull Request into `main`. After merging, GitHub Actions will generate a "Deploy to VAL" Pull Request. Merging this Pull Request will deploy all non-deployed commits in `main` to VAL.
+Once all required approvals are received, merge your Pull Request into `main`. Make sure to **squash** your commits when merging into `main`, so we can view all of your changes as one commit. 
+
+After merging, GitHub Actions will generate a "Deploy to VAL" Pull Request. For this PR, ensure you make a **regular** commit. Merging this Pull Request will deploy all non-deployed `main` commits to `val`.
 
 ## Story Moved to Done
 

@@ -18,7 +18,7 @@ graph TD;
     I -->|Deficiencies Found| K[Address Deficiencies];
     K --> I;
     J --> M[Story Moved to Done];
-    click A "https://github.com/Enterprise-CMCS/macpro-mako/wiki/Developer-Workflow/_edit#assigned-story"
+    click A "https://github.com/Enterprise-CMCS/macpro-mako/wiki/Developer-Workflow/#assigned-story"
 ```
 
 ## Assigned Story

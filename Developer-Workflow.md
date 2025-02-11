@@ -60,7 +60,34 @@ You are responsible for obtaining approval from peer developers. At least one de
 During this phase, keep your branch updated with `main` and ensure the build passes.
 
 ### Verify Build Passes
-Several checks and actions are triggered when a new Pull Request is opened or when new commits are made. Monitor these and address any flagged issues.
+
+When you open a Pull Request or push new commits, several automated checks and actions are triggered to ensure code quality, security, and deployment readiness. A **90% test coverage threshold** is required for merging; if your changes lower coverage below this threshold, the checks will fail.
+
+Here are key checks performed during the build process:
+
+- **Unit Tests**
+  
+  Executes unit tests to validate the codebase. Merging is blocked if test coverage drops below 90%.
+
+- **Deployment**
+
+  Automatically deploys the application to the appropriate environment based on the branch name.
+
+- **CloudFormation Template Validation**
+
+  Scans CloudFormation templates for security compliance using cfn_nag.
+
+- **AWS Stage Resources Collection**
+
+  Archives and uploads AWS stage resource information.
+
+- **Code Climate Report**
+
+  Generates and uploads a code coverage report to Code Climate.
+
+- **Release Automation**
+
+  Publishes a new release if all checks pass and semantic versioning conditions are met.
 
 ## Receive Approval from Peer Developers
 

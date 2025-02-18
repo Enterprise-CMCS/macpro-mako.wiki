@@ -91,11 +91,11 @@ The data service deploys our OpenSearch data layer and supporting infrastructure
 
 OpenSearch, Amazon’s managed Elasticsearch offering, was selected as the data layer tech.
 
-## email
+## Email
 
 ### Summary
 
-The email service deploys the lambdas, SNS topics, and Configuration Sets needed to send email.
+The email service deploys the lambdas, SNS topics, and Configuration Sets needed to send email. Reference to email wording and recipients can be found on [confluence](https://confluenceent.cms.gov/pages/viewpage.action?spaceKey=MACPRO3&title=Email+Notifications+for+Package+Actions).
 
 ### Detail
 
@@ -118,18 +118,25 @@ There are gmail accounts created to facilitate email testing. Please contact a M
 
 * mako.stateuser@gmail.com - a state user account - does have an associated OneMAC login
 
-#### Templates
+### Templates
 
-The email services uses the serverless-ses-template plugin to manage the email templates being used for each stage. To edit the templates, edit index.js in ./ses-email-templates. Each template configuration object requires:
+The email templates are created using [React Email](https://react.email/docs/introduction) so that we can design the look of the email the same way we develop the frontend. 
 
-* name: the template name (note, the stage name is appended to this during deployment so branch templates remain unique to that stage). At this time, the naming standard for email templates is based on the event details. Specifically, the action and the authority values from the decoded event. If action is not included in the event data, “new-submission” is 
-* subject: the subject line of the email, may contain replacement values using .
-* html: the email body in html, may contain replacement values using .
-* text: the email body in text, may contain replacement values using .
+Each template is in `libs/email/content/<event-type>/emailTemplates`, in the root of `libs/email/content` we have reusable email components, email styling and base email templates. When creating a new email template please use these components as much as makes sense. Additionally keep in mind when changing these components what other emails may be impacted.
 
-Email Sending Service with AWS CDK
+#### Previewing Emails
 
-This guide provides an overview and implementation of a robust email sending service using AWS Cloud Development Kit (CDK). The service includes features such as dedicated IP pools, configuration sets, verified email identities, and monitoring through SNS topics.
+* To preview the emails run the following command in the lib/libs directory: `bun run email-dev`. 
+* An email preview will appear on `localhost:3000`
+* Clicking into the directory on the left will allow you to see the corresponding template.
+* In top right corner there is a 'send' button you can click to test how it looks in your email.
+
+#### Adding a New Preview Template
+
+* Everything that is being displayed when running email-dev, is in the `libs/lib/email/preview` directory
+* To add a new template, you simply create a new file in the desired location or create new folders following the file structure in place
+* We are using mock data to populate the templates found in `lib/libs/email/mock-data`
+* IMPORTANT NOTE: Only the email templates that are _default export_ will be displayed preview. 
 
 ## UI
 

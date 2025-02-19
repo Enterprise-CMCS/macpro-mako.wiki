@@ -91,7 +91,7 @@ These functions are located in lib/lambda in the codebase.
 }
 ```
 
-Note: This function will programmatically append the next letter in the alphabet to the Id
+Note: Only should be used with Medicaid SPA's. This function will programmatically append the next letter in the alphabet to the id.
 
 ### SubmitNOSO
 
@@ -230,4 +230,4 @@ NOSO stands for "not originally submitted in OneMAC". This is the case when a pa
 Currently (2/18/2025) OneMAC we read from SEATool and we update current packages to match what is in SEATool, but if a package is not created in OneMAC it will not appear on our dashboard. So after running submitNOSO for the NOSO package, OneMAC will then update it to match what is also on SEATool. At this time we do not read from MMDL, so any data we would like to transfer over has to inputted manually. 
 
 ### Split Spa
-Split Spa's are another type of NOSO. From my (Andie's) understanding split spa's occur when the SPA itself becomes too large or one part is approved and other part is waiting. Like splitting up a large ticket, they want to keep the same ID but track the different progress. 
+Split Spa's are another type of NOSO. Split SPA's only happen with Medicaid SPAS. From my (Andie's) understanding split spa's occur when the SPA itself becomes too large or one part is approved and other part is waiting. Like splitting up a large ticket, they want to keep the same ID but track the different progress. 

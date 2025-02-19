@@ -93,7 +93,7 @@ These functions are located in lib/lambda in the codebase.
 
 Note: This function will programmatically append the next letter in the alphabet to the Id
 
-### SubmitSplitSpa
+### SubmitNOSO
 
 *Waiver*
 

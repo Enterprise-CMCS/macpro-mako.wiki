@@ -37,7 +37,8 @@ These functions are located in lib/lambda in the codebase.
 
 ![Screenshot 2025-02-18 at 3 49 12 PM](https://github.com/user-attachments/assets/bb4250bd-2e62-4fb0-9eb9-d702c6c171f3)
     
-5. Once you are sure your JSON is how it should be, you run that yellow/orange `Test` button and you are good to go! 🙂 You should be able to see on your branch if it didn’t work.
+5. Once you are sure your JSON is how it should be, you run that yellow/orange `Test` button and you are good to go! 🙂
+ You should be able to see a change on the branch you are working on if it worked as expected.
 
 ## Example JSONs
 

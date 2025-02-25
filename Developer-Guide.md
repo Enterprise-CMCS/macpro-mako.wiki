@@ -95,11 +95,10 @@ export AWS_SECRET_ACCESS_KEY=***KEY YOU GET FROM KION***
 export AWS_SESSION_TOKEN=***TOKEN YOU GET FROM KION***
 `
 6) Run the following commands to deploy the UI for the application to deploy the UI in your local environment.  Defaults to port 5000
+
 `
 set -eu -o pipefail
 bun install
-
-# build and run dev.ts
 bun build:cli && node ./.build_run/src/run.js ui
 `
 

@@ -147,8 +147,8 @@ In most cases, stages are deployed from a branch in the git repo.  If this is th
 
 ### Procedure
 
-* Stop and think about what you are doing.  Destroying is a lot easier to avoid then to undo.
-* Delete the branch for the stage you wish to delete.
+>[!warning]
+>Stop and think about what you are doing.  Destroying is a lot easier to avoid then to undo.
 
 ```bash
 cd macpro-mako
@@ -172,6 +172,9 @@ The same GitHub Actions workflow referenced above can be triggered manually.  Th
 * Git repo write access; complete the Git access request portion of [onboarding](https://enterprise-cmcs.github.io/macpro-mako/docs/onboarding)
 
 ### Procedure
+
+>[!warning]
+>Stop and think about what you are doing.  Destroying is a lot easier to avoid then to undo.
 
 * In a browser, go to the [repo](https://github.com/Enterprise-CMCS/macpro-mako)
 * Click the Actions tab

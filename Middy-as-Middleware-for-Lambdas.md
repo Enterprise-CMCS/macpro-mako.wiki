@@ -20,9 +20,11 @@ Chosen options: Middy, because it seems to be the industry standard option. It i
 
 ### Middy
 
-* **GitHub stars**: 3.8k
-* **Last updated**: 2 days ago
-* **NPM weekly downloads**: 31,997
+**GitHub stars**: 3.8k
+
+**Last updated**: 2 days ago
+
+**NPM weekly downloads**: 31,997
 
 * Good, well documented
 * Good, recommended by AWS
@@ -33,9 +35,11 @@ Chosen options: Middy, because it seems to be the industry standard option. It i
 
 ### Laconia
 
-* **GitHub stars**: 328
-* **Last updated**: 6 months ago
-* **NPM weekly downloads**: 250
+**GitHub stars**: 328
+
+**Last updated**: 6 months ago
+
+**NPM weekly downloads**: 250
 
 * Good, well documented
 * Neutral, more structured
@@ -44,9 +48,11 @@ Chosen options: Middy, because it seems to be the industry standard option. It i
 
 ### Lambda API
 
-* **GitHub stars**: 1.4k
-* **Last updated**: 3 weeks ago
-* **NPM weekly downloads**: 42,924
+**GitHub stars**: 1.4k
+
+**Last updated**: 3 weeks ago
+
+**NPM weekly downloads**: 42,924
 
 * Bad, the documentation is broken
 * Good, actively being updated

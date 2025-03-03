@@ -9,7 +9,7 @@
 
 ## Development
 
-* [[Code Style]]
+* [[Coding Style]]
 * [[Pull Requests]]
 
 

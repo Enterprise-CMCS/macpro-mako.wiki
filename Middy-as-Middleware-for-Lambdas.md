@@ -14,36 +14,40 @@ Chosen options: Middy, because it seems to be the industry standard option. It i
 
 ### Consequences
 
-* 
+* All options are going to require a refactor of the code
 
 ## Pros and Cons of the Options
 
 ### Middy
 
-**GitHub stars**: 3.8k
-**Last updated**: 2 days ago
-**NPM weekly downloads**: 31,997
+* **GitHub stars**: 3.8k
+* **Last updated**: 2 days ago
+* **NPM weekly downloads**: 31,997
 
 * Good, well documented
 * Good, recommended by AWS
 * Good, a lot of people seem to be using it and writing tutorials on it
 * Good, similar to Express, which developers have experience with
 * Neutral, more flexible
+* Good, being actively updated
 
 ### Laconia
 
-**GitHub stars**: 328
-**Last updated**: 6 months ago
-**NPM weekly downloads**: 250
+* **GitHub stars**: 328
+* **Last updated**: 6 months ago
+* **NPM weekly downloads**: 250
 
 * Good, well documented
 * Neutral, more structured
 * Neutral, strong point of view
+* Bad, doesn't seem to have been updated recently
 
 ### Lambda API
 
-**GitHub stars**: 1.4k
-**Last updated**: 3 weeks ago
-**NPM weekly downloads**: 42,924
+* **GitHub stars**: 1.4k
+* **Last updated**: 3 weeks ago
+* **NPM weekly downloads**: 42,924
 
 * Bad, the documentation is broken
+* Good, actively being updated
+* Good, seems to be popular

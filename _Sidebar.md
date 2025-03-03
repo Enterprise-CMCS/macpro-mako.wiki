@@ -9,10 +9,8 @@
 
 ## Development
 
-* [[Team Norms]]
-  * [[Pull Requests|Team-Norms#pull-requests]]
-  * [[Reviewing Pull Requests|Team-Norms#reviewing-pull-requests]]
-  * [[Merging Pull Requests|Team-Norms#merging-pull-requests]]
+* [[Code Style]]
+* [[Pull Requests]]
 
 
 ## Architectural Decision Records

@@ -1,20 +1,19 @@
-## Code Style
-#### What is it?
+## What is it?
 
 A set of rules or guidelines used when writing the source code for a computer program.
 
-#### Why is it?
+## Why is it?
 
 It keeps the code looking neat and tidy, so anyone on the team can jump in and not get lost in a jungle of curly braces and indentation levels. It’s like everyone speaking the same slang in a super cool secret club. Plus, it saves time from arguing over trivial stuff, like whether tabs are better than spaces, so there’s more time for the fun stuff—coding and creating!
 
-## OneMAC Style Norms
-#### Cheatsheet
+# OneMAC Style Norms
+## Cheatsheet
 
 TL;DR? No worries, here’s a cheatsheet of the concepts outlined below:
 
 [DO NOT destructure](https://enterprise-cmcs.github.io/macpro-mako/docs/team-norms/code-style/#object-access) so we maintain object context for methods and properties used in code
 
-#### Object Access
+## Object Access
 
 When integrating with complex objects, consider maintaining the object’s integrity rather than opting for destructuring. This approach ensures that the object’s context is preserved, enhancing readability and maintainability.
 Nomenclature simplification
@@ -31,7 +30,7 @@ const modal = useModalContext();
 const alert = useAlertContext();
 ```
 
-#### Usage implication
+## Usage implication
 
 This method simplifies reference to its properties and methods, providing a clearer and 
 more direct understanding of its usage within the code. This strategy is particularly 

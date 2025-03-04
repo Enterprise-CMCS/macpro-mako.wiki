@@ -17,12 +17,6 @@ The stack, front to back, is written in [TypeScript](https://www.typescriptlang.
 
 On the user-facing side of things, the frontend is built with [React](https://react.dev/), [Vite](https://vite.dev/) for bundling, and [TailwindCSS](https://tailwindcss.com/) for styling.
 
----
-
-#### Contributions to the Wiki
-
-Given the ever-evolving specifications of an active project, this Wiki is always a work in progress. If you have extra time, you're more than welcome to contribute!
-
 ## The 10,000ft View
 
 The macpro-mako project is a redesign of MACPRO Onemac. The mission to be a modern submission and review portal for select CMS data remains the same, but the architecture is different in some important ways.
@@ -39,3 +33,9 @@ We programmatically publish a set of Development metrics that align to the DevOp
 ## AWS Resources
 
 You can view and download a list of all aws resources this project uses for higher environments [here](https://enterprise-cmcs.github.io/macpro-mako/metrics/aws).
+
+---
+
+#### Contributions to the Wiki
+
+Given the ever-evolving specifications of an active project, this Wiki is always a work in progress. If you have extra time, you're more than welcome to contribute!

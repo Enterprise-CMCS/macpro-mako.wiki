@@ -18,11 +18,3 @@ The current lambda code has a lot of duplication and at the same time uses a lot
 | Documentation         | Good                           | Good                             | README only                                            |
 | Tutorials             | Many                           | Some                             | Few                                                    |
 | Philosophy            | Flexible                       | Structured                       | Structured                                             |
-
-## Decision Outcome
-
-Chosen options: Middy, because it seems to be the industry standard option. It is well documented, there are a lot of tutorials featuring it, and it’s similar to Express.js, so it should be the easiest for the developers to start using quickly.
-
-### Consequences
-
-* All options are going to require a refactor of the code

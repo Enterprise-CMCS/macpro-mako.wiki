@@ -38,5 +38,5 @@
 
 ## Architectural Decision Records
 
-* [[Middy as Middleware for Lambdas]]
+* [[Lambda Middleware]]
 * [[Datastore selection]]

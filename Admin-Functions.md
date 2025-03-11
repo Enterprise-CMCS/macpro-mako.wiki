@@ -48,10 +48,10 @@ These functions are located in lib/lambda in the codebase.
 
 ```json
 {
-	"body": {
-	"packageId": "MD-9276.R00.01",
-	"action": "delete"
-	}
+   "body": {
+    "packageId": "MD-9276.R00.01",
+    "action": "delete"
+   }
 }
 ```
 
@@ -59,13 +59,13 @@ These functions are located in lib/lambda in the codebase.
 
 ```json
 {
-  "body": {
-    "packageId": "MD-25-6738",
-    "action": "update-id",
-    "updatedId": "MD-25-6739",
-    "changeMade": "ID changed from MD-25-6738 to MD-25-6739",
-    "changeReason": "UPDATE 03/11/2024 - Per OY2-00000, desired SPA id change from MD-25-6738 to MD-25-6739."
-  }
+   "body": {
+     "packageId": "MD-25-6738",
+     "action": "update-id",
+     "updatedId": "MD-25-6739",
+     "changeMade": "ID changed from MD-25-6738 to MD-25-6739",
+     "changeReason": "UPDATE 03/11/2024 - Per OY2-00000, desired SPA id change from MD-25-6738 to MD-25-6739."
+   }
 }
 ```
 
@@ -73,15 +73,15 @@ These functions are located in lib/lambda in the codebase.
 
 ```json
 {
-  "body": {
-    "packageId": "OH-1234.R12.60",
-    "action": "update-values",
-    "updatedFields": {
+   "body": {
+     "packageId": "OH-1234.R12.60",
+     "action": "update-values",
+     "updatedFields": {
       "title": "new title"
-    },
-    "changeMade": "Example change made text",
-    "changeReason": "Example change reason text"
-  }
+     },
+     "changeMade": "Example change made text",
+     "changeReason": "Example change reason text"
+   }
 }
 ```
 
@@ -89,11 +89,11 @@ These functions are located in lib/lambda in the codebase.
 
 ```json
 {
-  "body": {
-    "packageId": "MD-25-9999",
-    "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "Per request from CMS, this package was added to OneMAC.",
-  }
+   "body": {
+     "packageId": "MD-25-9999",
+     "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
+     "changeReason": "Per request from CMS, this package was added to OneMAC.",
+   }
 }
 ```
 
@@ -105,17 +105,17 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
 
 ```json
 {
-"body": {
-	"id": "MD-2333.R00.00",
-	"authority": "1915(b)",
-	"status": "Submitted",
-	"submitterEmail": "[george@example.com](mailto:george@example.com)",
-	"submitterName": "George Harrison",
-	"adminChangeType": "NOSO",
-	"mockEvent": "capitated-initial",
-	"changeMade": "MD-2333.R00.00 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-	"changeReason": "Per request from CMS, this package was added to OneMAC."
-	}
+   "body": {
+     "id": "MD-2333.R00.00",
+     "authority": "1915(b)",
+     "status": "Submitted",
+     "submitterEmail": "[george@example.com](mailto:george@example.com)",
+     "submitterName": "George Harrison",
+     "adminChangeType": "NOSO",
+     "mockEvent": "capitated-initial",
+     "changeMade": "MD-2333.R00.00 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
+     "changeReason": "Per request from CMS, this package was added to OneMAC."
+    }
 }
 ```
 
@@ -123,17 +123,17 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
 
 ```json
 {
-	"body": {
-	"id": "CO-3434.R00.01",
-	"authority": "1915(c)",
-	"status": "Submitted",
-	"submitterEmail": "[george@example.com](mailto:george@example.com)",
-	"submitterName": "George Harrison",
-	"adminChangeType": "NOSO",
-	"mockEvent": "app-k",
-	"changeMade": "CO-34304.R00.01 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-	"changeReason": "Per request from CMS, this package was added to OneMAC."
-	}
+   "body": {
+    "id": "CO-3434.R00.01",
+    "authority": "1915(c)",
+    "status": "Submitted",
+    "submitterEmail": "[george@example.com](mailto:george@example.com)",
+    "submitterName": "George Harrison",
+    "adminChangeType": "NOSO",
+    "mockEvent": "app-k",
+    "changeMade": "CO-34304.R00.01 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    }
 }
 ```
 
@@ -141,17 +141,17 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
 
 ```json
 {
-"body": {
-"id": "CO-25-1234",
-"authority": "CHIP SPA",
-"status": "Submitted",
-"submitterEmail": "[george@example.com](mailto:george@example.com)",
-"submitterName": "George Harrison",
-"adminChangeType": "NOSO",
-"mockEvent": "new-chip-submission",
-"changeMade": "CO-25-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-"changeReason": "Per request from CMS, this package was added to OneMAC."
-}
+   "body": {
+    "id": "CO-25-1234",
+    "authority": "CHIP SPA",
+    "status": "Submitted",
+    "submitterEmail": "[george@example.com](mailto:george@example.com)",
+    "submitterName": "George Harrison",
+    "adminChangeType": "NOSO",
+    "mockEvent": "new-chip-submission",
+    "changeMade": "CO-25-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    }
 }
 ```
 
@@ -159,17 +159,17 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
 
 ```json
 {
-	"body": {
-	"id": "CO-34-1234",
-	"authority": "Medicaid SPA",
-	"status": "Submitted",
-	"submitterEmail": "[george@example.com](mailto:george@example.com)",
-	"submitterName": "George Harrison",
-	"adminChangeType": "NOSO",
-	"mockEvent": "new-medicaid-submission",
-	"changeMade": "CO-34-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-	"changeReason": "Per request from CMS, this package was added to OneMAC."
-	}
+   "body": {
+    "id": "CO-34-1234",
+    "authority": "Medicaid SPA",
+    "status": "Submitted",
+    "submitterEmail": "[george@example.com](mailto:george@example.com)",
+    "submitterName": "George Harrison",
+    "adminChangeType": "NOSO",
+    "mockEvent": "new-medicaid-submission",
+    "changeMade": "CO-34-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    }
 }
 ```
 
@@ -177,17 +177,17 @@ MMDL
 
 ```json
 {
-	"body": {
-	"id": "CO-25-1234",
-	"authority": "CHIP SPA",
-	"status": "Submitted",
-	"submitterEmail": "[george@example.com](mailto:george@example.com)",
-	"submitterName": "George Harrison",
-	"adminChangeType": "NOSO",
-	"mockEvent": "new-chip-submission",
-	"changeMade": "OneMAC Admin has added a package to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-	"changeReason": "Per request from CMS, this package was added to OneMAC."
-	}
+   "body": {
+    "id": "CO-25-1234",
+    "authority": "CHIP SPA",
+    "status": "Submitted",
+    "submitterEmail": "[george@example.com](mailto:george@example.com)",
+    "submitterName": "George Harrison",
+    "adminChangeType": "NOSO",
+    "mockEvent": "new-chip-submission",
+    "changeMade": "OneMAC Admin has added a package to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    }
 }
 ```
 

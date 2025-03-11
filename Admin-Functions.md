@@ -62,7 +62,9 @@ These functions are located in lib/lambda in the codebase.
   "body": {
     "packageId": "MD-25-6738",
     "action": "update-id",
-    "updatedId": "MD-25-6739"
+    "updatedId": "MD-25-6739",
+    "changeMade": "ID changed from MD-25-6738 to MD-25-6739",
+    "changeReason": "UPDATE 03/11/2024 - Per OY2-00000, desired SPA id change from MD-25-6738 to MD-25-6739."
   }
 }
 ```
@@ -76,7 +78,9 @@ These functions are located in lib/lambda in the codebase.
     "action": "update-values",
     "updatedFields": {
       "title": "new title"
-    }
+    },
+    "changeMade": "Example change made text",
+    "changeReason": "Example change reason text"
   }
 }
 ```
@@ -86,7 +90,9 @@ These functions are located in lib/lambda in the codebase.
 ```json
 {
   "body": {
-    "packageId": "MD-25-9999"
+    "packageId": "MD-25-9999",
+    "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "Per request from CMS, this package was added to OneMAC.",
   }
 }
 ```

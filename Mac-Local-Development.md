@@ -198,9 +198,20 @@ source ~/.bashrc
 
 If you prefer to install things manually here is what you need to do. 
 
-#### Install Homebrew and packages
+#### Install Homebrew
 
 Install [Homebrew](https://brew.sh/) (if not already installed).
+
+Open your shell configuration file (`~/.zshrc`, `~/.bashrc`, etc) and set the Homebrew path.
+
+```sh
+# Add homebrew to PATH
+export BREW_HOME=/opt/homebrew # could be /usr/local if you are using an Intel chip
+export PATH=$BREW_HOME/bin:$BREW_HOME/sbin:$PATH
+export HOMEBREW_AUTO_UPDATE_SECS="86400"
+```
+
+#### Install Packages
 
 Install the following packages (if not already installed):
 
@@ -253,3 +264,20 @@ touch ~/.kion.yml
 ```sh
 brew install direnv
 ```
+
+- Install `docker` (a container engine)
+
+```sh
+brew install docker
+```
+
+- Install `colima` (a container runtime in which you can run the Docker images)
+
+```sh
+brew install colima
+```
+
+#### Setting Environment Variables
+
+Open your shell configuration file (`~/.zshrc`, `~/.bashrc`, etc) and add the following values
+

@@ -182,10 +182,10 @@ sh ~/setup.sh
 >[!note]
 > Please note that you may be prompted to input your OS user's password, as some installation steps require higher privileges.
 
-After successfully running the setup script, close all the open terminals. The script adds PATH modifications to your `.zshrc` or `.bashrc` file, and that file will only take affect when you start a new terminal session or run
+The script adds PATH modifications to your shell configuration file, `.zshrc` or `.bashrc`. The modifications will only take affect when you start a new terminal session or execute the configuration file by running
 
 ```sh
-source ~/.zshrc
+source ~/.zshrc 
 ```
 
 or 
@@ -193,8 +193,6 @@ or
 ```sh
 source ~/.bashrc
 ```
-
-in your current session.
 
 ### Installing Manually
 

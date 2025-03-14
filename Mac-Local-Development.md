@@ -202,11 +202,17 @@ If you prefer to install things manually here is what you need to do.
 
 Install [Homebrew](https://brew.sh/) (if not already installed).
 
+Run this command to see where your Homebrew is installed
+
+```sh
+which brew
+```
+
 Open your shell configuration file (`~/.zshrc`, `~/.bashrc`, etc) and set the Homebrew path.
 
 ```sh
 # Add homebrew to PATH
-export BREW_HOME=/opt/homebrew # could be /usr/local if you are using an Intel chip
+export BREW_HOME=/opt/homebrew # or the value that came back from the command above
 export PATH=$BREW_HOME/bin:$BREW_HOME/sbin:$PATH
 export HOMEBREW_AUTO_UPDATE_SECS="86400"
 ```
@@ -280,4 +286,11 @@ brew install colima
 #### Setting Environment Variables
 
 Open your shell configuration file (`~/.zshrc`, `~/.bashrc`, etc) and add the following values
+
+```sh
+# Add NVM to PATH for scripting. Make sure this is the last PATH variable change.
+export NVM_DIR=$HOME/.nvm
+  [ -s "$BREW_HOME/opt/nvm/nvm.sh" ] && \. "$BREW_HOME/opt/nvm/nvm.sh"  # This loads nvm
+  [ -s "$BREW_HOME/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$BREW_HOME/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+```
 

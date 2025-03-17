@@ -154,9 +154,81 @@ afterAll(() => {
 });
 ```
 
-## Testing Errors
+## Testing Errors and Outliers
 
+`msw` also us to override handlers using the `use` method on the mocked server specified in the test setup. This allows us to create handlers to be used on a per test basis. Our application uses these handlers for testing error and outlier conditions. 
 
+Here is an example of an error handlers for returning a 500 error when searching for a CPOC:
+
+```typescript
+export const errorOSCpocSearchHandler = http.post(
+  "https://vpc-opensearchdomain-mock-domain.us-east-1.es.amazonaws.com/test-namespace-cpocs/_search",
+  () => new HttpResponse("Internal server error", { status: 500 }),
+);
+```
+
+Here is an example of how to use this error handler for a single test:
+
+```typescript
+import { emptyOSCpocSearchHandler, errorOSCpocSearchHandler } from "mocks";
+import { mockedServiceServer } from "mocks/server"; // must be the same mocked server that is specified in the vitest.setup.ts file
+import { describe, expect, it } from "vitest";
+import { handler } from "./getCpocs";
+// ... additional imports
+
+describe("getCpocs Handler", () => {
+  it("should return 500 if an error occurs during processing", async () => {
+    // using the same mocked server from the `vitest.setup.ts` tell it to use
+    // the error handler for this instance
+    mockedServiceServer.use(errorOSCpocSearchHandler);
+
+    const event = { body: JSON.stringify({}) } as APIGatewayEvent;
+
+    const res = await handler(event);
+
+    expect(res.statusCode).toEqual(500);
+    expect(res.body).toEqual(JSON.stringify({ message: "Internal server error" }));
+  });
+});
+```
+
+The override is cleared at the end of the test because we specified this in the test setup
+
+```typescript
+afterEach(() => {
+  // ... additional test tear down
+  mockedServer.resetHandlers();
+});
+```
+
+### Conventions
+
+In our application, the override handler are named `<override result><mocked endpoint description>Handler`, for instance `emptyOSCpocSearchHandler` or `errorOSCpocSearchHandler`. The override handlers are exported directly from the file. 
+
+If the handler file is nested within a directory, the override handlers are exported from an `index.ts` file. For instance, the override handlers for all of the OpenSearch endpoints are exported from `handlers/opensearch/index.ts` like this:
+
+```typescript
+export { emptyOSCpocSearchHandler, errorOSCpocSearchHandler } from "./cpocs";
+export {
+  errorCreateIndexHandler,
+  errorUpdateFieldMappingHandler,
+  errorBulkUpdateDataHandler,
+  rateLimitBulkUpdateDataHandler,
+  errorDeleteIndexHandler,
+} from "./indices";
+export { errorOSMainMultiDocumentHandler } from "./main";
+export { errorSecurityRolesMappingHandler } from "./security";
+export { errorOSSubtypeSearchHandler } from "./subtypes";
+export { errorOSTypeSearchHandler } from "./types";
+```
+
+These handlers are then exported from the `handlers/index.ts` file like this.
+
+```typescript
+export * from "./api";
+export * from "./aws";
+export * from "./opensearch";
+```
 
 ## Helper Functions
 

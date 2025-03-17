@@ -17,7 +17,7 @@ We have mock data created for data used in the system, e.g. users, items, change
 
 A handler is written using the http namespace imported from `msw` and calling a method corresponding to a http method (GET, POST, PUT, etc), which takes in the request path it should be incepting and a callback for what to do once that request is intercepted. The callbacks provide access to the params in the path, the request, and cookies sent with the request.
 
-See the [msw docs](https://mswjs.io/docs/basics/intercepting-requests) for more information.
+See the [msw documentation](https://mswjs.io/docs/basics/intercepting-requests) for more information on handling requests.
 
 Here is an example of the handler using the path params:
 
@@ -157,6 +157,8 @@ afterAll(() => {
 ## Testing Errors and Outliers
 
 `msw` also us to override handlers using the `use` method on the mocked server specified in the test setup. This allows us to create handlers to be used on a per test basis. Our application uses these handlers for testing error and outlier conditions. 
+
+See the [msw documentation](https://mswjs.io/docs/best-practices/network-behavior-overrides#one-time-override) for more information on overrides.
 
 Here is an example of an error handlers for returning a 500 error when searching for a CPOC:
 

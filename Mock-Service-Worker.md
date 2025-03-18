@@ -234,3 +234,289 @@ export * from "./opensearch";
 
 ## Helper Functions
 
+### Authentication and Authorization
+
+The mocks use an environment variable `MOCK_USER_USERNAME` to set the identity of the current test user. All of the authentication and authorization mocks use this variable when setting up their user information.
+
+>[!important]
+>The correct user must be set **before** rendering the component or calling the endpoint. Otherwise, it will use the default State Submitter because that is reset in the test setup `afterEach` function.
+
+**`setMockUsername`**
+
+Used to change the value of `MOCK_USER_USERNAME`. It accepts a username, a user data object containing a Username, or null (for testing unauthenticated users). Here are some examples of it being used:
+
+```typescript
+import {
+  setMockUsername,
+  TEST_CMS_REVIEWER_USER,
+  TEST_HELP_DESK_USER,
+  TEST_READ_ONLY_USER,
+  TEST_STATE_SUBMITTER_USER,
+} from "mocks";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+describe("SpasList", () => {
+  // ... setup function
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("should return no columns if the user is not logged in", async () => {
+    setMockUsername(null);
+
+    // ... component setup and test code
+  });
+
+  describe.each([
+    ["State Submitter", TEST_STATE_SUBMITTER_USER.username, true, false],
+    ["CMS Reviewer", TEST_CMS_REVIEWER_USER.username, true, true],
+    ["CMS Help Desk User", TEST_HELP_DESK_USER.username, false, false],
+    ["CMS Read-Only User", TEST_READ_ONLY_USER.username, false, true],
+  ])("as a %s", (title, username, hasActions, useCmsStatus) => {
+    let user;
+    beforeAll(async () => {
+      skipCleanup();
+
+      setMockUsername(username);
+
+      // ... component setup
+    });
+
+    beforeEach(() => {
+      setMockUsername(username);
+    });
+
+    afterAll(() => {
+      cleanup();
+    });
+
+    // ... additional test code
+  });
+  // ... additional test code
+});
+```
+
+**`setDefaultStateSubmitter`**
+
+Used to change the value of `MOCK_USER_USERNAME` to the username of the mocked State Submitter user. Most of the tests are performed as this user so the `afterEach` in the `vitest.setup.ts` files call this method to reset the test user. Here is an example of the `afterEach` in the `react-app/vitest.setup.ts`:
+
+```typescript
+afterEach(() => {
+  vi.useRealTimers();
+  vi.clearAllMocks();
+
+  setDefaultStateSubmitter();
+  // Reset any request handlers that we may add during the tests,
+  // so they don't affect other tests.
+  mockedServer.resetHandlers();
+
+  if (process.env.SKIP_CLEANUP) return;
+  cleanup();
+});
+```
+
+**`setDefaultReviewer`**
+
+Used to change the value of `MOCK_USER_USERNAME` to the username of the mocked CMS Reviewer user. Here is an example of using it in a test:
+
+```typescript
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  setDefaultReviewer,
+  setDefaultStateSubmitter,
+} from "mocks";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+// ... additional imports
+
+describe("ActionForm", () => {
+  beforeEach(() => {
+    setDefaultStateSubmitter();
+    vi.clearAllMocks();
+  });
+
+  test("doesn't render form if user access is denied", async () => {
+    setDefaultReviewer(); // set the user before rendering the component
+
+    // ... rendering code
+
+    expect(screen.queryByText("Action Form Title")).not.toBeInTheDocument();
+    setDefaultStateSubmitter(); // not necessary, but it's good practice to reset it to the default test user at the end
+  });
+  // ... additional test code
+});
+```
+
+**`mockUseGetUser`**
+
+Used to mock the response expected from the `UseGetUser` hook. Here is an example of using it to mock the hook:
+
+```typescript
+import { UseQueryResult } from "@tanstack/react-query";
+import { mockUseGetUser } from "mocks";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import * as api from "@/api";
+import { OneMacUser } from "@/api";
+// ... additional imports
+
+describe("Timeout Modal", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(api, "useGetUser").mockImplementation(() => {
+      const response = mockUseGetUser();
+      return response as UseQueryResult<OneMacUser, unknown>;
+    });
+
+    // ... additional setup code
+  });
+
+  // ... additional test code
+});
+```
+
+**`getRequestContext`**
+
+Used to set a user context for Lambda handler events. The Lambda even requires the requestContext to determine if the user is logged in and if they have access to the data. The helper accepts a user name, a user data object with a Username, and if nothing is sent in it used the `MOCK_USER_USERNAME` environment variable if it is set. If one of those values is set, it uses the username  to create an `APIGatewayEventRequestContext`. Here is an example of using it when testing a Lambda handler:
+
+```typescript
+import { APIGatewayEvent } from "aws-lambda";
+import {
+  getRequestContext,
+  WITHDRAWN_CHANGELOG_ITEM_ID,
+} from "mocks";
+import items from "mocks/data/items";
+import { describe, expect, it } from "vitest";
+
+import { handler } from "./item";
+
+describe("getItemData Handler", () => {
+  it("should return 200 with package data, children, and changelog if authorized", async () => {
+    const packageData = items[WITHDRAWN_CHANGELOG_ITEM_ID];
+
+    const event = {
+      body: JSON.stringify({ id: WITHDRAWN_CHANGELOG_ITEM_ID }),
+      requestContext: getRequestContext(),
+    } as APIGatewayEvent;
+
+    const res = await handler(event);
+
+    expect(res).toBeTruthy();
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual(JSON.stringify(packageData));
+  });
+
+  // ... additional test code
+});
+```
+
+**`findUserByUsername`**
+
+Used to find a mocked user by username, if a user is not found it returns undefined.
+
+**`convertUserAttributes`**
+
+Used to convert a user data object from a UserData type to a CognitoUserAttributes type.
+
+### Search
+
+### Kafka
+
+
+**`mockedKafka`**
+
+Used to set up a global mock for Kafka in the `lib/vitest.setup.ts`. It uses the `mockedProducer` and `mockedAdmin` (see below), so those are globally mocked in the lib tests as well.
+
+```typescript
+import { ConfigResourceTypes } from "kafkajs";
+import { mockedKafka } from "mocks";
+import { afterAll, afterEach, beforeAll, beforeEach, vi } from "vitest";
+type CreateType<T> = T & { default: T };
+
+vi.mock("kafkajs", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("kafkajs")>()),
+  ConfigResourceTypes: await importOriginal<CreateType<typeof ConfigResourceTypes>>(),
+  Kafka: mockedKafka,
+}));
+
+```
+
+**`mockedProducer` and `mockedAdmin`**
+
+Convenience objects that mock out the Kafka Producer and Admin. Because they are used by `mockedKafka` (see above), they can be used like mocks within the tests. Here is an example of how `mockedProducer` is used as a spy:
+
+```typescript
+import { mockedProducer } from "mocks";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { getProducer, produceMessage } from "./kafka";
+
+describe("Kafka producer functions", () => {
+  let brokerString: string | undefined;
+
+  beforeEach(() => {
+    brokerString = process.env.brokerString;
+    process.env.brokerString = "broker1,broker2";
+  });
+
+  afterEach(() => {
+    process.env.brokerString = brokerString;
+  });
+
+  it("should create a Kafka producer", () => {
+    const producer = getProducer();
+    expect(producer).toEqual(mockedProducer); // this is the case because it's mocked globally
+  });
+
+  it("should produce a message successfully", async () => {
+    const topic = "test-topic";
+    const key = "test-key";
+
+    await produceMessage(topic, key, value);
+
+    expect(mockedProducer.connect).toHaveBeenCalled(); // mocked object being used like a spy
+    expect(mockedProducer.send).toHaveBeenCalledWith({
+      topic,
+      messages: [
+        {
+          key,
+          value,
+          partition: 0,
+          headers: { source: "mako" },
+        },
+      ],
+    });
+    expect(mockedProducer.disconnect).toHaveBeenCalled();
+  });
+  // ... additional test code
+});
+```
+
+They can also be used to do a per test mock implementation. Here is an example of `mockedAdmin` being used as a spy and changing the mocked the implementation for a single test:
+
+```typescript
+import { mockedAdmin, TOPIC_ONE, TOPIC_THREE } from "mocks";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { createTopics, deleteTopics } from "./topics-lib";
+
+describe("topics-lib test", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("tries to delete existing topics fails for bad filename", async () => {
+    await deleteTopics("", [TOPIC_ONE]);
+    expect(mockedAdmin.deleteTopics).toBeCalledTimes(1); // being used as a spy
+  });
+
+  it("deletes existing topics fails for bad filename", async () => {
+    // creating a mock implementation for this test
+    await expect(deleteTopics("", ["topic1"])).rejects.toThrowError(
+      "ERROR: The deleteTopics function only operates against topics that match /.*--.*--.*--.*/g",
+    );
+  });
+  // ...additional tests
+});
+```
+

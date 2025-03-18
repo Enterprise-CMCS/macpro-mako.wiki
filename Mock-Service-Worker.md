@@ -467,27 +467,6 @@ describe("Kafka producer functions", () => {
     const producer = getProducer();
     expect(producer).toEqual(mockedProducer); // this is the case because it's mocked globally
   });
-
-  it("should produce a message successfully", async () => {
-    const topic = "test-topic";
-    const key = "test-key";
-
-    await produceMessage(topic, key, value);
-
-    expect(mockedProducer.connect).toHaveBeenCalled(); // mocked object being used like a spy
-    expect(mockedProducer.send).toHaveBeenCalledWith({
-      topic,
-      messages: [
-        {
-          key,
-          value,
-          partition: 0,
-          headers: { source: "mako" },
-        },
-      ],
-    });
-    expect(mockedProducer.disconnect).toHaveBeenCalled();
-  });
   // ... additional test code
 });
 ```

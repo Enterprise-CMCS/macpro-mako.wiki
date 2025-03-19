@@ -8,7 +8,30 @@ Our mocks are contained inside the `mocks` directory. We have handlers to mock a
 
 ## Mock Data
 
-We have mock data created for data used in the system, e.g. users, items, changelogs, etc. The handlers return this data based on the request. That allows us to have tailored responses for different use cases. 
+We have mock data created for data used in the system, e.g. users, items, attachment, lambdas, secrets, etc. The handlers return this data based on the request. That allows us to have tailored responses for different use cases. 
+
+### Users
+
+We have mock users for every role type in the system, and a user with no roles. They are all UserData types to match what is coming back from IDM. The convenience method `convertUserAttributes` (see below) can be used to convert the object from UserData to CognitoUserAttributes which is the format used by `useGetUser` and other internal authentication and authorization checks. Additional user exports available from `mocks` are:
+
+- default from `mocks/data/users` - a list of all of the usernames as objects `[{ username: <username> }]`
+- `userResponses` - a list of all of the UserData objects
+- `TEST_STATE_SUBMITTER_USER` - default State Submitter and default test user as a CognitoUserAttributes
+- `TEST_CO_STATE_SUBMITTER_USER` - State Submitter from Colorado, used to test invalid authorization, as a CognitoUserAttributes
+- `TEST_CMS_REVIEWER_USER` - default CMS Reviewer as a CognitoUserAttributes
+- `TEST_HELP_DESK_USER` - a user with the role for help desk as a CognitoUserAttributes
+- `TEST_READ_ONLY_USER` - a user with the role for read-only as a CognitoUserAttributes
+- `TEST_SUPER_USER` - a user with the role for super user as a CognitoUserAttributes
+
+### Items
+
+Items represent the SPA and Waiver packages created in the system and returned from OpenSearch. They are stored in a map where the key is their Id and the value is an object in ItemResult typed object. There are different types of items included to cover different scenarios. All of the Item Ids are exported as constants named to indicate their use. In addition to all of the exported Ids and the map of Items (exported as default from `mocks/data/items`), the following are also exported:
+
+- `TEST_*_ITEM` - various items as opensearch.main.ItemResult types, representing different SPAs and Waiver types
+- `itemList` - a list of all of the test items as ItemResult types
+- `docList` - a list of all of the test items as opensearch.main.Document types
+- `getFilteredItemList` - a helper method that takes in an array of authorities and returns the corresponding items as an opensearch.main.ItemResult array
+- `getFilteredDocList` - a helper method that takes in an array of authorities and returns the data within the `_source` field for all of the corresponding items as an opensearch.main.Document array
 
 ## Introduction to msw Handler
 

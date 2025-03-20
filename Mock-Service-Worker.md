@@ -443,8 +443,126 @@ Used to convert a user data object from a UserData type to a CognitoUserAttribut
 
 ### Search
 
-### Kafka
+The OpenSearch handlers often need to parse queries to know that to return, so there are some query parsing helpers in `mocks/handlers/search.utils.ts`:
 
+**`getTermKeys`** 
+
+Used to get the keys from term and terms search criteria. The function takes in the query or queries and returns a list of keys as strings. 
+
+**`getTermValues`**
+
+Used to get the value of a search term key. The function takes in a query or queries and the search term key and returns a string, an array or strings, or undefined. 
+
+Here is an example of `getTermKeys` and `getTermValues` being used in `mocks/handlers/opensearch/changelog.ts`:
+
+
+```typescript
+async ({ request }) => {
+  const { query } = await request.json();
+  const must = query?.bool?.must;
+  const mustTerms = must ? getTermKeys(must) : []; // get the terms out of the query
+
+  // ... additional code
+
+  const packageId =
+    Array.isArray(packageIdValue) && packageIdValue.length > 0
+      ? packageIdValue[0]?.toString()
+      : packageIdValue?.toString();
+
+  // ... additional code
+
+  const item = items[packageId] || null;
+
+  if (item?._source) {
+    let changelog: TestChangelogItemResult[] =
+      (item._source?.changelog as TestChangelogItemResult[]) || [];
+    if (changelog.length > 0) {
+      mustTerms.forEach((term) => { // looping through the term keys
+        const filterValue = getTermValues(must, term); // use the query and the term key to get the values for it
+        // ... additional code
+      });
+    }
+  }
+};
+```
+
+**`getFilterValue`**
+
+Used to get a value from the query based on the query type and key. The function takes in a query, a query type, and a query key and returns a string, an array of strings, or undefined.
+
+There are additional helper functions to return the filter value in specific formats, which are more useful in the handlers. They all have the same arguments as `getFilterValue`.
+
+**`getFilterValueAsBoolean`**
+
+Used to return the value as a boolean or undefined.
+
+**`getFilterValueAsNumber`**
+
+Used to return the value as a number or undefined. Here is an example of it being used in `mocks/handlers/opensearch/types.ts`:
+
+```typescript
+async ({ request }) => {
+  const { query } = await request.json();
+  const must = query?.bool?.must;
+
+  const authorityId = getFilterValueAsNumber(must, "match", "authorityId");
+  // ... additional code
+};
+```
+
+**`getFilterValueAsNumberArray`**
+
+Used to return the values as a number array. If the value is undefined, an empty array is returned. Here is an example of it being used in `mocks/handlers/opesearch/subtypes.ts`:
+
+```typescript
+async ({ request }) => {
+  const { query } = await request.json();
+  const must = query?.bool?.must;
+
+  const authorityId = getFilterValueAsNumber(must, "match", "authorityId");
+  const typeIds = getFilterValueAsNumberArray(must, "terms", "typeId");
+  // ... additional code
+}
+```
+
+**`getFilterValuesAsString`**
+
+Used to return the value as a string or undefined. 
+
+**`getFilterValueAsStringArray`**
+
+Used to return the values as a string array. If the value is undefined, an empty array is returned. If the value was a comma delimited string, the string is split into different strings in the array. Here is an example of it being used in `mocks/handlers/api/search.ts`:
+
+```typescript
+async ({ params, request }) => {
+  const { index } = params;
+  const { query, aggs } = await request.json();
+
+  const must = query?.bool?.must;
+
+  if (index === "main") {
+    const authorityValues =
+      getFilterValueAsStringArray(must, "terms", "authority.keyword") ||
+      getFilterValueAsStringArray(must, "terms", "authority") || [];
+    // ... additional code
+  }
+  // ... additional code
+}
+```
+
+**`matchFilter`**
+
+Used to determine if the Item matches the query. The function takes in the Item, the query key, and the query value. If any of the arguments are undefined, it returns false. If the query value is an array, it checks if the value from the Item is included in the match value. If the query value is a string, it checks if the value from the Item matches the query value.
+
+**`filterItemsByTerm`**
+
+Used to return only the Items that match the match key and value. The function takes in a list of Items, the query key, and the query value.
+
+**`getAggregations`**
+
+Used to return aggregations that can be added to the OpenSearch response. Only returns the aggregations included in the query.
+
+### Kafka
 
 **`mockedKafka`**
 

@@ -56,7 +56,7 @@ Then Click “Confirm, Save, and Proceed to Next Step”
 
 5. It is hard to tell which fields are required, so a quick trick is to scroll to the bottom and hit save and everything that turns red is what you need to fill out. 
 
-*NOTE:* If you are on val use Brian or Padma as CPOC so a CMS user won’t get the tests emails.
+*NOTE:* If you are on val use `Brian Francis` or `Padma Boggarapu` as CPOC so a CMS user won’t get the tests emails.
 
 6. Once you are good to go, you can save and you should be all set.
 

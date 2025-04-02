@@ -13,7 +13,7 @@ You will have to reach out to Brian again to reset your password, as the “rese
 
 # SEATool Dev vs. SEATool Val
 
-As you might guess, SEATool Dev is the dev environment for SEATool as SEATool Val is the val environment. Likely you will only get access to SEATool Dev: https://seadev.cms.gov/, but if you have VAL access beware emails will be sent out to real CMS users so proceed with caution. 
+As you might guess, SEATool Dev is the dev environment for SEATool and the data there is what is used for feature branches as well as `mako-dev`. Similarly SEATool Val is the val environment and that is the data used with `mako-val`. Likely you will only get access to SEATool Dev: https://seadev.cms.gov/, but if you have VAL access beware emails will be sent out to real CMS users so proceed with caution. 
 
 # Viewing a Package
 

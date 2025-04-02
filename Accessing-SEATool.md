@@ -1,6 +1,6 @@
 # Setting up account
 
-1. Reach out to Brain and he will get you access
+1. Reach out to Brian and he will get you access
 2. On chrome the SEATool website registers as the same as your EUA for the password manager.
 
 **⚠️DO NOT SAVE PASSWORD ON CHROME⚠️**

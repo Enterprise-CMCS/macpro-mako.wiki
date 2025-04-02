@@ -3,11 +3,13 @@
 1. Reach out to Brian and he will get you access
 2. On chrome the SEATool website registers as the same as your EUA for the password manager.
 
-**⚠️DO NOT SAVE PASSWORD ON CHROME⚠️**
+**⚠️ DO NOT SAVE PASSWORD ON CHROME ⚠️**
 
 It will overwrite your EUA password and then you might get locked out of your EUA account.
 
 ## Resetting password
+
+**⚠️ PLEASE DON'T LOSE YOUR PASSWORD ⚠️**
 
 You will have to reach out to Brian again to reset your password, as the “reset Password” link does not work.
 

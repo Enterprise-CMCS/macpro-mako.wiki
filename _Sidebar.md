@@ -55,4 +55,4 @@
 
 ## SEATool
 
-*[[Accessing SEATool]]
+* [[Accessing SEATool]]

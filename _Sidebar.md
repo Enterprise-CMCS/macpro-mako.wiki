@@ -56,3 +56,6 @@
 ## SEATool
 
 * [[Accessing SEATool]]
+
+## Business Logic
+* [[Placeholder Statuses]]

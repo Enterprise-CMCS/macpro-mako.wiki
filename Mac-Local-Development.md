@@ -176,7 +176,7 @@ chmod 755 setup.sh
 * Run the script
 
 ```sh
-sh ~/setup.sh
+sh setup.sh
 ```
 
 >[!note]

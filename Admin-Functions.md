@@ -56,7 +56,7 @@ These functions are located in lib/lambda in the codebase.
 ```
 
 *Recover*
-
+The package you want to recover + "-del" at the end of it.
 ```json
 {
    "body": {

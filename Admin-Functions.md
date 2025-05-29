@@ -55,6 +55,16 @@ These functions are located in lib/lambda in the codebase.
 }
 ```
 
+*Recover*
+
+```json
+{
+   "body": {
+    "packageId": "MD-9276.R00.01-del",
+    "action": "recover"
+   }
+}
+```
 *UpdateId*
 
 ```json

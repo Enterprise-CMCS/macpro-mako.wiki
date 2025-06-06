@@ -1,6 +1,9 @@
-![MACPRO-Single-Branch-Strategy drawio(2)](https://github.com/user-attachments/assets/a193a05d-ce5d-4ea4-8026-edcfffc547d5)
+![MACPRO-Single-Branch-Strategy drawio](https://github.com/user-attachments/assets/015a6239-34fe-4c71-a276-555e9401c376)
+
 
 ## Developing a Feature
+
+![MACPRO-Single-Branch-Strategy-Feature drawio](https://github.com/user-attachments/assets/b9d125ea-3cd9-4f6a-99a2-4659ff2c8b38)
 
 1. Create a **feature branch** off of the **main branch** and push the branch to GitHub. This will trigger the creation of a _feature environment_. Development is done locally using the _feature environment_ as the backend. Backend changes require pushing to the origin branch, which triggers a redeployment.
 2. Create a PR from the **feature branch** to the **main branch**.
@@ -9,6 +12,8 @@
 
 
 ## Creating a Release
+
+![MACPRO-Single-Branch-Strategy-Release drawio](https://github.com/user-attachments/assets/05007e7d-d612-4bfe-95e8-25e584103d34)
 
 1. Confirm that all the work needed for the release is in the **main branch**.
 2. Create a **release branch** off of the **main branch**.
@@ -28,6 +33,8 @@
 
 
 ## Performing a Hotfix
+
+![MACPRO-Single-Branch-Strategy-Hotfix drawio](https://github.com/user-attachments/assets/232d7569-8974-49d3-97ce-7f46193e2407)
 
 1. Find the commit ID of the latest release using the command below, where `<vX.X.X>` is replaced with the latest release tag. This will return the commit ID of that tag.
    `git rev-list -n 1 <vX.X.X>`

@@ -1,5 +1,5 @@
 
-![MACPRO-Single-Branch-Strategy-Val-Prod drawio](https://github.com/user-attachments/assets/bb268093-9584-4004-9768-df3176a186a5)
+![MACPRO-Single-Branch-Strategy-Val-Prod drawio](https://github.com/user-attachments/assets/f8d7be2a-3ae4-4357-82ff-77cbe98ae125)
 
 
 ## Developing a Feature

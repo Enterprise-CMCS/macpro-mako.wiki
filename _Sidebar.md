@@ -20,6 +20,7 @@
 
 ## Development
 
+* [[Branching Strategy]]
 * [[Coding Style]]
 * [[Developer Workflow]]
 * [[Pull Requests]]

@@ -33,7 +33,7 @@
    `git rev-list -n 1 <vX.X.X>`
 2. Create a **tag branch** from that commit ID using the command below, where `<vX.X.X>` is replaced with the release tag and `<commit-ID>` is replaced with the commit ID from above.
    `git branch release-<vX.X.X> <commit-ID>`
-3. Repeat the following steps until the issue is resolved.
+3. Repeat the following steps until the issues are resolved.
 	1. Create a **hotfix branch** from the **tag branch**.
 	2. Create a PR from the **hotfix branch** to the **tag branch**.
 	3. Create a PR from the **hotfix branch** to the **main branch**.

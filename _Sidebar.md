@@ -20,9 +20,11 @@
 
 ## Development
 
-* [[Branching Strategy]]
+* [[Commands]]
+* [[GitHub Workflows]]
 * [[Coding Style]]
 * [[Developer Workflow]]
+* [[Branching Strategy]]
 * [[Pull Requests]]
 * [[Services]]
 * [[Webforms]]

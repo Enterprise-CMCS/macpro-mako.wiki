@@ -1,6 +1,12 @@
+## Summary
+
+Our branching strategy follows the industry standard [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) workflow. It only has a single permanent branch, **main**, and temporary **feature branches** that are created off of the **main branch** to develop new code for features, bug fixes, hotfixes, and other code changes. This reduces the merge conflicts that happen when maintaining multiple permanent branches. Instead of a permanent branch being linked with the _PROD environment_, **tagged releases** are used to deploy a discrete snapshot of the code to the _PROD environment_, which makes rollbacks and hotfixes easier to perform when needed.
+
+
 ## Issues with Previous Branching Strategy
 
 The previous branching strategy involved having three permanent branches **main**, **val**, and **prod**. Each branch reflected what was in its corresponding environment, i.e. **main** to _DEV_, **val** to _VAL_, and **prod** to _PROD_. However, there were issues with maintaining these three long-lived branches. There were often merge conflicts when merging code from one branch to another that would require overriding `git` warnings and pushing new code directly to the higher branch, a process called a [force push](https://www.git-tower.com/blog/force-push-in-git/), which can result in lost code. There were also issues when code had been merged into the **main branch** that was not production ready, this code had to be manually removed from releases through a finicky process called [cherry-picking](https://www.geeksforgeeks.org/git/git-cherry-pick/). There was also the difficulty in creating hotfixes because the code could be so far off between the branches that it was difficult to not accidentally add code to the **prod branch** that should not be there yet or overwrite new code in the **main branch**. The last issue was rolling back changing in the _PROD environment_. If there was an issue with the latest deployment, it had to be manually removed from the branch, which can be time consuming and error prone (see [this article](https://codefresh.io/blog/stop-using-branches-deploying-different-gitops-environments/) for more explanation issues with long-lived branches).
+
 
 ## New Branching Strategy
 
@@ -11,6 +17,7 @@ In this strategy, the ***Devs*** create short-lived **features branches** off of
 The release process is very streamlined with this strategy. Instead of having to elevate changes through multiple branches, dealing with merge conflicts and cherry picking, the ***Tech Lead*** simply creates a [**tagged release**](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) in GitHub. A **tagged release** is a snapshot of the **main branch** at that exact moment in time. The **tagged release** is not affected by any code that is added to the **main branch** after it is created. This also makes it easier to roll the _PROD environment_ back to a previous **tagged release** quickly if there is an issue with the currently deployed **tagged release**. 
 
 If a hotfix is needed, a ***Dev*** creates a **hotfix branch** from the latest **tagged release**. They use the same process as working a feature described above. Once the fix has been completed and quality checked, the ***Tech Lead*** creates a **tagged release** from the **hotfix branch**. This automatically deploys the fix to the _PROD environment_. Then the **Dev** squashes and merges the **hotfix branch** into the **main branch** and the hotfix deploys to the _VAL environment_ keeping all of the code in sync and ensuring none of the fixes are lost.
+
 
 ## Branching Strategy Process
 
@@ -28,12 +35,14 @@ If a hotfix is needed, a ***Dev*** creates a **hotfix branch** from the latest *
 7. ***Dev*** squashes and merges the **feature branch** into the **main branch**. This triggers a deployment to the _VAL environment_. It also deletes the **feature branch** and cleans up the _feature environment_.
 8. ***QA*** confirms that the feature is working as expected in the _VAL environment_.
 
+
 ### Creating a Release
 
 1. ***Tech Lead*** confirms that all of the work needed for the release is in the **main branch**.
 2. ***Tech Lead*** creates a release tag that follows the [semver](http://semver.org/) minor release standard format. Clicks the “Generate release notes” button to create release notes. Clicks the “Publish release” button to create the tag and trigger a deployment to the _PROD environment_.
 3. ***QA*** confirms that the features are working as expected in the _PROD environment_.
 4. ***CMS*** confirms acceptance of features in the _PROD environment_.
+
 
 ### Performing a Hotfix
 

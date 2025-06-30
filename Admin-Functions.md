@@ -96,14 +96,32 @@ The package you want to recover + "-del" at the end of it.
 ```
 
 ### SubmitSplitSpa
+If original package to be split exists in OneMAC
 
 ```json
 {
    "body": {
-     "packageId": "MD-25-9999",
+     "id": "MD-25-9999",
+     "newPackageIdSuffix": "A",
      "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
      "changeReason": "Per request from CMS, this package was added to OneMAC."
    }
+}
+```
+If split package already exists in SEAtool (ex. MD-25-1235-A) and needs to be created in OneMAC
+```json
+{
+  "body": {
+    "id": "MD-25-1235",
+    "newPackageIdSuffix": "A",
+    "changeMade": "Test change reason",
+    "changeReason": "This is a test",
+    "status": "Submitted",
+    "submitterEmail": "[george@example.com](mailto:george@example.com)",
+    "submitterName": "George Harrison",
+    "submissionDate": "06/26/2025 11:00:00 AM",
+    "proposedDate": "06/26/2025"
+  }
 }
 ```
 

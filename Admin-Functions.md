@@ -101,8 +101,7 @@ If original package to be split exists in OneMAC
 ```json
 {
    "body": {
-     "id": "MD-25-9999",
-     "newPackageIdSuffix": "A",
+     "packageId": "MD-25-9999",
      "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
      "changeReason": "Per request from CMS, this package was added to OneMAC."
    }

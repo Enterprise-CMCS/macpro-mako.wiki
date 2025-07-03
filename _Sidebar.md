@@ -28,7 +28,7 @@
 * [[Pull Requests]]
 * [[Services]]
 * [[Webforms]]
-* [[Launch Darkly]]
+* [[LaunchDarkly: Feature Management Platform]]
 * [[DORA Metrics]]
 
 

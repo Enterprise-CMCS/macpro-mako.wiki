@@ -3,7 +3,7 @@ LaunchDarkly is a feature management platform that enables software teams to eff
 ## AWS Console Login
 
 ### Summary
-These instructions will help you get started with Launch Darkly.
+These instructions will help you get started with LaunchDarkly.
 
 ### Prerequisites
 

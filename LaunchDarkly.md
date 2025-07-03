@@ -15,10 +15,10 @@ To get to the AWS Console:
 
 * Login to the cloud VPN, https://cloudvpn.cms.gov
 * Follow these instructions to get access to the LaunchDarkly client [LaunchDarkly Guide](https://confluenceent.cms.gov/display/MDSO/LD+Guide). This is a great link to bookmark. Your EUA account will need the correct job codes before being able to access the LaunchDarkly client.
-* Once you have access to LaunchDarkly you will need to check if you have the correct user roles to access all three environments for MACPRO_MAKO. If not, Keith Littlejohn is our CMS LaunchDarkly point of contact.
+* Once you have access to LaunchDarkly, you will need to check if you have the correct user roles to access all three environments for MACPRO_MAKO. If not, Keith Littlejohn is our CMS LaunchDarkly point of contact.
 
 ### Notes
 
 * Once you have access to LaunchDarkly you can switch on feature flags which should show/hide various features.
-* Access codes for UI, API, and mobile all live in AWS System Parameter Store. They were ddistrubted by Keith Littlejohn. We do not have access to the environment’s api keys. If we need to rotate them please reach out to him.
-* There is three environments in LaunchDarkly for Mako: Dev, IMPL, and Production which point to our three environments. Dev is used for our ephemeral environments.
+* Access codes for UI, API, and mobile all live in AWS System Parameter Store. They were distrubted by Keith Littlejohn. We do not have access to the environment’s API keys. If we need to rotate them, please reach out to him.
+* There are three environments in LaunchDarkly for Mako: Dev, IMPL, and Production which point to our three environments. Dev is used for our ephemeral environments.

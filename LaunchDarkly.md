@@ -1,6 +1,6 @@
 LaunchDarkly is a feature management platform that enables software teams to effectively manage and control the lifecycle of features in their applications. It provides feature flagging, experimentation, and continuous delivery capabilities, allowing teams to release features with confidence and control.
 
-## AWS Console Login
+## Getting Started
 
 ### Summary
 These instructions will help you get started with LaunchDarkly.

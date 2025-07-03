@@ -14,7 +14,7 @@ We follow these core principles:
 | Tool | Purpose |
 | :--- | :--- |
 | **Vitest** | Our primary framework for writing and running fast **Unit and Integration tests**. |
-| **Mock Service Worker (MSW)** | Intercepts network requests and provides **mocked** data, acting as a fake backend for development and testing. |
+| **Mock Service Worker (MSW)** | Intercepts network requests and provides **mocked** data, acting as a fake backend for development and testing. To read more about our mock service worker strategy, please follow the [wiki](https://github.com/Enterprise-CMCS/macpro-mako/wiki/Mock-Service-Worker). |
 
 ## How to Run Tests
 

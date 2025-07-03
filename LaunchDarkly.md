@@ -14,7 +14,7 @@ These instructions will help you get started with Launch Darkly.
 To get to the AWS Console:
 
 * Login to the cloud VPN, https://cloudvpn.cms.gov
-* Follow these instructions to get access to the Launch Darkly client [LaunchDarkly Guide](https://confluenceent.cms.gov/display/MDSO/LD+Guide). This is a great link to bookmark. Your EUA account will need the correct job codes before being able to access the LaunchDarkly client.
+* Follow these instructions to get access to the LaunchDarkly client [LaunchDarkly Guide](https://confluenceent.cms.gov/display/MDSO/LD+Guide). This is a great link to bookmark. Your EUA account will need the correct job codes before being able to access the LaunchDarkly client.
 * Once you have access to LaunchDarkly you will need to check if you have the correct user roles to access all three environments for MACPRO_MAKO. If not, Keith Littlejohn is our CMS LaunchDarkly point of contact.
 
 ### Notes

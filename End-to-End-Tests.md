@@ -36,6 +36,49 @@ For example, to run only the tests in `my-feature.spec.ts`, you would use:
 bunx playwright test tests/e2e/my-feature.spec.ts --project=local
 ```
 
+## Using Test Tags
+
+We use tags to categorize our E2E tests. This allows us to run a subset of tests based on their functionality or purpose. Tags are added to `test.describe` blocks.
+
+For example:
+
+```typescript
+test.describe("Dashboard page", { tag: ["@dashboard"] }, () => {
+  // ... tests
+});
+```
+
+### How to Run Tests with Tags
+
+You can run tests that have a specific tag using the `--grep` flag.
+
+```bash
+# Run all tests with the @dashboard tag
+bunx playwright test --grep @dashboard
+```
+
+You can also exclude tests with a specific tag using the `--grep-invert` flag.
+
+```bash
+# Run all tests except those with the @dashboard tag
+bunx playwright test --grep-invert @dashboard
+```
+
+### Our Tagging Strategy
+
+| Tag | Purpose |
+| :--- | :--- |
+| `@CI` | Tests that are run in our Continuous Integration pipeline. |
+| `@dashboard` | Tests related to the user dashboard. |
+| `@e2e` | General end-to-end tests. |
+| `@faq` | Tests for the FAQ page. |
+| `@home` | Tests for the home page. |
+| `@profile` | Tests for the user profile page. |
+| `@smoke` | A small set of critical tests that are run to ensure basic functionality is working. |
+| `@smprod` | Smoke tests that are run against the production environment. |
+| `@SPA` | Tests related to Single Page Applications. |
+
+
 ## Understanding Our Test Projects
 
 We have several E2E test projects, each designed for a specific purpose:

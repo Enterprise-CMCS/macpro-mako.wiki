@@ -103,7 +103,7 @@ If original package to be split exists in OneMAC
    "body": {
      "packageId": "MD-25-9999",
      "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
-     "changeReason": "Per request from CMS, this package was added to OneMAC."
+     "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. Package was split from SPA <original package ID>."
    }
 }
 ```
@@ -114,7 +114,7 @@ If split package already exists in SEAtool (ex. MD-25-1235-A) and needs to be cr
     "id": "MD-25-1235",
     "newPackageIdSuffix": "A",
     "changeMade": "Test change reason",
-    "changeReason": "This is a test",
+    "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. Package was split from SPA <original package ID>.",
     "status": "Submitted",
     "submitterEmail": "[george@example.com](mailto:george@example.com)",
     "submitterName": "George Harrison",
@@ -143,7 +143,7 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
      "adminChangeType": "NOSO",
      "mockEvent": "capitated-initial",
      "changeMade": "MD-2333.R00.00 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-     "changeReason": "Per request from CMS, this package was added to OneMAC."
+     "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
     }
 }
 ```
@@ -163,7 +163,7 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
     "adminChangeType": "NOSO",
     "mockEvent": "app-k",
     "changeMade": "CO-34304.R00.01 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
     }
 }
 ```
@@ -183,7 +183,7 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
     "adminChangeType": "NOSO",
     "mockEvent": "new-chip-submission",
     "changeMade": "CO-25-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
     }
 }
 ```
@@ -203,7 +203,7 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
     "adminChangeType": "NOSO",
     "mockEvent": "new-medicaid-submission",
     "changeMade": "CO-34-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
     }
 }
 ```
@@ -223,12 +223,12 @@ MMDL
     "adminChangeType": "NOSO",
     "mockEvent": "new-chip-submission",
     "changeMade": "OneMAC Admin has added a package to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "Per request from CMS, this package was added to OneMAC."
+    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
     }
 }
 ```
 
-Note: At the time writing this doc 2/18/2025 MMDL NOSO’s have different changeMade text. 
+
 
 ## Not Showing Up? Errors? and Other Problems….
 

@@ -91,3 +91,25 @@ We have several E2E test projects, each designed for a specific purpose:
 | `smoke-tests` | Runs a small, critical set of tests against the **production** environment. | Used to quickly verify that the most important features are working after a deployment. |
 
 **A Note on Production Testing:** The `eua` and `mfa` projects run on the live production environment. Always be cautious when running these tests. It is recommended to run only specific, non-destructive tests unless you are intentionally verifying a data-modifying feature.
+
+## E2E Test Structure
+
+This document outlines the structure and organization of our End-to-End (E2E) tests.
+
+Our E2E tests are located in the `test/e2e` directory and are organized by page or feature. This structure makes it easy to find the tests related to a specific part of the application.
+
+For example:
+
+* `dashboard/`: Tests for the user dashboard.
+
+* `faq/`: Tests for the FAQ page.
+
+* `forms/`: Tests related to form submissions.
+
+* `home/`: Tests for the home page.
+
+* `package-actions/`: Tests for package actions.
+
+* `smoke/`: Smoke tests for different environments.
+
+When adding new tests, please follow this structure. If you are adding tests for a new feature, create a new directory for that feature.

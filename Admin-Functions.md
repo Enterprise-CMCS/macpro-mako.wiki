@@ -81,6 +81,14 @@ The package you want to recover + "-del" at the end of it.
 
 *UpdateFields*
 
+> [!WARNING]
+> If you are updating one of the following fields, you much use the epoch timestamp in milliseconds or there will be a silent failure.
+> - approvedEffectiveDate
+> - changedDate
+> - finalDispositionDate
+> - proposedDate
+> - statusDate
+> - submissionDate
 ```json
 {
    "body": {

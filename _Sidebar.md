@@ -36,6 +36,7 @@
 
 * [[Mock Service Worker]]
 * [[Unit Tests]]
+* [[Accessibility Tests]]
 * [[End-to-End Tests]]
 
 

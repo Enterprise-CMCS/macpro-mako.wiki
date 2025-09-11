@@ -35,16 +35,20 @@ run storybook
 
 This will start the Storybook server and open the browser to the Storybook page on http://localhost:6006.
 
-<img width="1259" height="930" alt="CleanShot 2025-09-11 at 14 00 10" src="https://github.com/user-attachments/assets/2d6ba90e-0326-4dfb-a260-6c89b00b6979" />
+<img width="1259" height="930" alt="Storybook home screen" src="https://github.com/user-attachments/assets/2d6ba90e-0326-4dfb-a260-6c89b00b6979" />
 
 To run the tests in the Storybook UI, click on the up arrow in the Run tests panel.
 
-<img width="1337" height="932" alt="CleanShot 2025-09-11 at 14 01 23" src="https://github.com/user-attachments/assets/2b145b02-6146-4158-82fb-60048fc1a716" />
+<img width="1337" height="932" alt="Click the up arrow in the Run tests panel" src="https://github.com/user-attachments/assets/2b145b02-6146-4158-82fb-60048fc1a716" />
 
 Make sure the checkbox next to Accessibility is checked.
 
-<img width="1428" height="927" alt="CleanShot 2025-09-11 at 14 02 37" src="https://github.com/user-attachments/assets/2a59a287-d35c-4586-8aa0-5b26b1ef1538" />
+<img width="1428" height="927" alt="Check the Accessibility checkbox" src="https://github.com/user-attachments/assets/2a59a287-d35c-4586-8aa0-5b26b1ef1538" />
 
 Click the Run tests button.
-<img width="1383" height="930" alt="CleanShot 2025-09-11 at 14 03 38" src="https://github.com/user-attachments/assets/eaca67f6-772e-47e3-a028-c9eb1f99c14b" />
 
+<img width="1383" height="930" alt="Click the Run tests button" src="https://github.com/user-attachments/assets/eaca67f6-772e-47e3-a028-c9eb1f99c14b" />
+
+The test results will show up in the testing panel.
+
+<img width="1387" height="929" alt="View the test results in the panel" src="https://github.com/user-attachments/assets/1eb4bbc6-950f-4b9e-b366-a031e05297e4" />

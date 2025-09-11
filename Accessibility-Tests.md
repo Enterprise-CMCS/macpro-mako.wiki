@@ -43,15 +43,17 @@ To run the tests in the Storybook UI, click on the up arrow in the Run tests pan
 
 Make sure the checkbox next to Accessibility is checked.
 
-<img alt="Check the Accessibility checkbox" src="https://github.com/user-attachments/assets/7e09d06b-958a-4274-ba06-87494218ad6b" />
+<img alt="Check the Accessibility checkbox" src="https://github.com/user-attachments/assets/8ad0d134-886f-4786-8d73-adc2657158e6" />
 
 Click the Run tests button.
 
-<img alt="Click the Run tests button" src="https://github.com/user-attachments/assets/cd8dfccc-9b6b-4736-89ee-aee590162782" />
+<img alt="Click the Run tests button" src="https://github.com/user-attachments/assets/4d8839c8-3a30-414b-9fd4-cc1e4c988d86" />
 
 The test results will show up in the testing panel.
 
-<img alt="See results in the testing panel" src="https://github.com/user-attachments/assets/5addcdaa-43a4-4e93-97f5-6b27cf75e63b" />
+<img alt="tests running" src="https://github.com/user-attachments/assets/639c4b1d-1f3a-4dd7-b865-fa1a29222d5a" />
+
+<img alt="test results" src="https://github.com/user-attachments/assets/797ffbdb-d085-4032-9e6e-f840f7350671" />
 
 #### Handling Accessibility Errors
 

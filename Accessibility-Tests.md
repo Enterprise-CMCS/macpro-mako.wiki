@@ -53,3 +53,13 @@ The test results will show up in the testing panel.
 
 <img alt="See results in the testing panel" src="https://github.com/user-attachments/assets/5addcdaa-43a4-4e93-97f5-6b27cf75e63b" />
 
+#### Handling Accessibility Errors
+
+If there is an accessibility error, it will show up in the testing panel and the story list panel.
+
+<img alt="accessibility error" src="https://github.com/user-attachments/assets/6e09159b-8f0b-45d7-b2bb-c3a7ac9a469a" />
+
+Open the failing story and then click the Accessibility tab in the Add-on panel.
+
+<img alt="accessibility panel" src="https://github.com/user-attachments/assets/bac16a70-7648-4af6-ab07-5ceae7232321" />
+

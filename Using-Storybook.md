@@ -1,5 +1,9 @@
 Storybook can be used for more than just accessibility tests. It is also a convenient way to develop new front end features in isolation without having to navigate through the application over and over.
 
+# Table of Contents
+- [Running Tests](#running-tests)
+- [Handling Accessibility Errors](#handling-accessibility-errors)
+
 ## Running Tests
 
 To run the tests in the Storybook UI, click on the Run tests button.

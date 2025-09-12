@@ -16,7 +16,7 @@ The test results will show up in the testing panel.
 
 <img alt="test results" src="https://github.com/user-attachments/assets/797ffbdb-d085-4032-9e6e-f840f7350671" />
 
-See [[Accessibility Tests]] for more information about enabling Accessibility tests
+See [Accessibility Tests](Accessibility-Tests#ui) for more information about enabling Accessibility tests
 
 ## Handling Accessibility Errors
 

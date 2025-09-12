@@ -79,7 +79,7 @@ export const Withdraw1915c: Story = {
 
 ## How to Handle Components with Authentication
 
-If the component requires the user to have a certain role, you can use one of the user decorators like this:
+If the component requires the user to have a certain role, you can use one of the asUser decorators like this:
 
 ```typescript
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -110,7 +110,7 @@ export const HelpDeskUser: Story = {
 };
 ```
 
-These are the available user role decorators:
+This decorator uses the MSW authentication handlers and mock users. These are the available user role decorators:
 - asLoggedOut
 - asStateSubmitter
 - asStateSystemAdmin
@@ -120,4 +120,47 @@ These are the available user role decorators:
 - asHelpDesk
 - asSystemAdmin
 
-This uses the MSW authentication handlers and mock users.
+
+## How to Handle Changing Launch Darkly Flags in Components
+
+If the component uses Launch Darkly feature flags, you can use MSW flag handlers to change the flag status like this:
+
+```typescript
+export const CMSWelcome: Story = {
+  name: "CMS Welcome",
+  decorators: [asCmsReviewer],
+  parameters: {
+    msw: {
+      handlers: {
+        flags: updateFlags({ "cms-home-page": "ON" }),
+      },
+    },
+  },
+};
+
+export const StateWelcome: Story = {
+  name: "State Welcome",
+  decorators: [asStateSubmitter],
+  parameters: {
+    msw: {
+      handlers: {
+        flags: updateFlags({ "state-home-page": "ON" }),
+      },
+    },
+  },
+};
+```
+
+You can send in multiple altered flag values at once, like:
+
+```typescript
+  parameters: {
+    msw: {
+      handlers: {
+        flags: updateFlags({ "state-home-page": "ON", "cms-home-page": "ON" }),
+      },
+    },
+  },
+```
+
+The key should be the flag key in Launch Darkly. The value should be one of the variants for the flag in Launch Darkly.

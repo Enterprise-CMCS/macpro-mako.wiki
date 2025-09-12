@@ -1,6 +1,19 @@
-## Introduction
-
 [Mock Service Worker (msw)](https://mswjs.io/) is an API mocking library that allows us to write reusable mock responses and use them across any frameworks, tools, and environments. It does this by intercepting http(s), graphql, and ws requests and handling responses.
+
+# Table of Contents
+- [How We Are Using It](#how-we-are-using-it)
+- [Mock Data](#mock-data)
+  - [Users](#users)
+  - [Items](#items)
+- [Introduction to msw Handlers](#introduction-to-msw-handlers)
+  - [Handler Conventions](#handler-conventions)
+- [Testing Errors and Outliers](#testing-errors-and-outliers)
+  - [Error Handler Conventions](#error-handler-conventions)
+- [Helper Functions](#helper-functions)
+  - [Authentication and Authorization](#authentication-and-authorization)
+  - [Search](#search)
+  - [Kafka](#kafka)
+
 
 ## How We Are Using It
 
@@ -33,7 +46,7 @@ Items represent the SPA and Waiver packages created in the system and returned f
 - `getFilteredItemList` - a helper method that takes in an array of authorities and returns the corresponding items as an opensearch.main.ItemResult array
 - `getFilteredDocList` - a helper method that takes in an array of authorities and returns the data within the `_source` field for all of the corresponding items as an opensearch.main.Document array
 
-## Introduction to msw Handler
+## Introduction to msw Handlers
 
 >[!note]
 > The `mocks` directory has a `consts.ts` file with the test specific environment variables. This will override the local environment variables and ensure that the endpoints are always the same. 
@@ -77,7 +90,7 @@ const defaultOSMainSearchHandler = http.post<PathParams, SearchQueryBody>(
 );
 ```
 
-### Conventions
+### Handler Conventions
 
 `msw` allows you to specify handlers that the mock server should always be using. In our application, this is indicated by naming the handler `default<mocked endpoint description>Handler`. All of the default handlers are exported in an array at the end of the file. For instance, the handlers for the OpenSearch main endpoints are exported at the end of `handlers/opensearch/main.ts` like this:
 
@@ -226,7 +239,7 @@ afterEach(() => {
 });
 ```
 
-### Conventions
+### Error Handler Conventions
 
 In our application, the override handler are named `<override result><mocked endpoint description>Handler`, for instance `emptyOSCpocSearchHandler` or `errorOSCpocSearchHandler`. The override handlers are exported directly from the file. 
 

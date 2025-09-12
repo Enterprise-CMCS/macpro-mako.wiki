@@ -53,11 +53,9 @@ Click the Run tests button.
 
 <img alt="Click the Run tests button" src="https://github.com/user-attachments/assets/4d8839c8-3a30-414b-9fd4-cc1e4c988d86" />
 
-
-The test results will show up in the testing panel.
-
 <img alt="tests running" src="https://github.com/user-attachments/assets/639c4b1d-1f3a-4dd7-b865-fa1a29222d5a" />
 
+The test results will show up in the testing panel.
 
 <img alt="test results" src="https://github.com/user-attachments/assets/797ffbdb-d085-4032-9e6e-f840f7350671" />
 

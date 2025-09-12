@@ -33,7 +33,7 @@ To start the Storybook UI, run the following command from the the root directory
 run storybook
 ```
 
-This will start the Storybook server and open the browser to the Storybook page on http://localhost:6006.
+This will start the Storybook server and open the browser to the Storybook page on http://localhost:6006. Storybook can be used for more than just accessibility tests. It is also a convenient way to develop new front end features in isolation without having to navigate through the application over and over.
 
 <img alt="Storybook home screen" src="https://github.com/user-attachments/assets/2d6ba90e-0326-4dfb-a260-6c89b00b6979" />
 

@@ -41,7 +41,7 @@ This will start the Storybook server and open the browser to the Storybook page 
 
 To run the tests in the Storybook UI, click on the up arrow in the Run tests panel.
 
-<img alt="Click the up arrow in the Run tests panel" src="https://github.com/user-attachments/assets/124848e5-57d8-4a26-ad48-9fa3c3a94460" />
+<img alt="open the test panel" src="https://github.com/user-attachments/assets/8be29cab-765c-47ae-b817-bd49239a0539" />
 
 
 Make sure the checkbox next to Accessibility is checked.

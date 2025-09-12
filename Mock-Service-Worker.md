@@ -55,7 +55,8 @@ A handler is written using the http namespace imported from `msw` and calling a 
 
 See the [msw documentation](https://mswjs.io/docs/basics/intercepting-requests) for more information on handling requests.
 
-Here is an example of the handler using the path params:
+<details>
+<summary>Here is an example of the handler using the path params:</summary>
 
 ```typescript
 import { http, HttpResponse, PathParams } from "msw";
@@ -70,8 +71,10 @@ const defaultOSMainDocumentHandler = http.get(
   },
 );
 ```
+</details>
 
-Here is an example of the handler using the request body:
+<details>
+<summary>Here is an example of the handler using the request body:</summary>
 
 >[!note]
 >Typescript will require that there is a type specified for the request body or it will complain about trying to access data within the request. The types for the `mocks` directory are contained in `index.d.ts`, add new types there.
@@ -89,6 +92,7 @@ const defaultOSMainSearchHandler = http.post<PathParams, SearchQueryBody>(
   },
 );
 ```
+</details>
 
 ### Handler Conventions
 
@@ -472,11 +476,14 @@ Used to convert a user data object from a UserData type to a CognitoUserAttribut
 
 The OpenSearch handlers often need to parse queries to know that to return, so there are some query parsing helpers in `mocks/handlers/search.utils.ts`:
 
-**`getTermKeys`** 
+<details>
+<summary><b><code>getTermKeys</code></b></summary>
 
 Used to get the keys from term and terms search criteria. The function takes in the query or queries and returns a list of keys as strings. 
+</details>
 
-**`getTermValues`**
+<details>
+<summary><b><code>getTermValues</code></b></summary>
 
 Used to get the value of a search term key. The function takes in a query or queries and the search term key and returns a string, an array or strings, or undefined. 
 
@@ -512,18 +519,24 @@ async ({ request }) => {
   }
 };
 ```
+</details>
 
-**`getFilterValue`**
+<details>
+<summary><b><code>getFilterValue</code></b></summary>
 
 Used to get a value from the query based on the query type and key. The function takes in a query, a query type, and a query key and returns a string, an array of strings, or undefined.
 
 There are additional helper functions to return the filter value in specific formats, which are more useful in the handlers. They all have the same arguments as `getFilterValue`.
+</details>
 
-**`getFilterValueAsBoolean`**
+<details>
+<summary><b><code>getFilterValueAsBoolean</code></b></summary>
 
 Used to return the value as a boolean or undefined.
+</details>
 
-**`getFilterValueAsNumber`**
+<details>
+<summary><b><code>getFilterValueAsNumber</code></b></summary>
 
 Used to return the value as a number or undefined. Here is an example of it being used in `mocks/handlers/opensearch/types.ts`:
 
@@ -536,8 +549,10 @@ async ({ request }) => {
   // ... additional code
 };
 ```
+</details>
 
-**`getFilterValueAsNumberArray`**
+<details>
+<summary><b><code>getFilterValueAsNumberArray</code></b></summary>
 
 Used to return the values as a number array. If the value is undefined, an empty array is returned. Here is an example of it being used in `mocks/handlers/opesearch/subtypes.ts`:
 
@@ -551,12 +566,16 @@ async ({ request }) => {
   // ... additional code
 }
 ```
+</details>
 
-**`getFilterValuesAsString`**
+<details>
+<summary><b><code>getFilterValuesAsString</code></b></summary>
 
 Used to return the value as a string or undefined. 
+</details>
 
-**`getFilterValueAsStringArray`**
+<details>
+<summary><b><code>getFilterValueAsStringArray</code></b></summary>
 
 Used to return the values as a string array. If the value is undefined, an empty array is returned. If the value was a comma delimited string, the string is split into different strings in the array. Here is an example of it being used in `mocks/handlers/api/search.ts`:
 
@@ -576,22 +595,30 @@ async ({ params, request }) => {
   // ... additional code
 }
 ```
+</details>
 
-**`matchFilter`**
+<details>
+<summary><b><code>matchFilter</code></b></summary>
 
 Used to determine if the Item matches the query. The function takes in the Item, the query key, and the query value. If any of the arguments are undefined, it returns false. If the query value is an array, it checks if the value from the Item is included in the match value. If the query value is a string, it checks if the value from the Item matches the query value.
+</details>
 
-**`filterItemsByTerm`**
+<details>
+<summary><b><code>filterItemsByTerm</code></b></summary>
 
 Used to return only the Items that match the match key and value. The function takes in a list of Items, the query key, and the query value.
+</details>
 
-**`getAggregations`**
+<details>
+<summary><b><code>getAggregations</code></b></summary>
 
 Used to return aggregations that can be added to the OpenSearch response. Only returns the aggregations included in the query.
+</details>
 
 ### Kafka
 
-**`mockedKafka`**
+<details>
+<summary><b><code>mockedKafka</code></b></summary>
 
 Used to set up a global mock for Kafka in the `lib/vitest.setup.ts`. It uses the `mockedProducer` and `mockedAdmin` (see below), so those are globally mocked in the lib tests as well.
 
@@ -608,8 +635,10 @@ vi.mock("kafkajs", async (importOriginal) => ({
 }));
 
 ```
+</details>
 
-**`mockedProducer` and `mockedAdmin`**
+<details>
+<summary><b><code>mockedProducer</code> and <code>mockedAdmin</code></b></summary>
 
 Convenience objects that mock out the Kafka Producer and Admin. Because they are used by `mockedKafka` (see above), they can be used like mocks within the tests. Here is an example of how `mockedProducer` is used as a spy:
 
@@ -666,4 +695,4 @@ describe("topics-lib test", () => {
   // ...additional tests
 });
 ```
-
+</details>

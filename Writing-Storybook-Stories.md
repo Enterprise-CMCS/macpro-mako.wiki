@@ -1,9 +1,9 @@
 The basics of writing stories can be found [here](https://storybook.js.org/docs/writing-stories). Our setup has some additional options.
 
 # TOC
-- [#how-to-handle-components-with-react-router-functionality]
-- [#how-to-handle-components-with-authentication]
-- [#how-to-handle-changing-launch-darkly-flags-in-components]
+- [How to Handle Components with React Router Functionality](#how-to-handle-components-with-react-router-functionality)
+- [How to Handle Components with Authentication](#how-to-handle-components-with-authentication)
+- [How to Handle Changing Launch Darkly Flags in Components](#how-to-handle-changing-launch-darkly-flags-in-components)
 
 
 ## How to Handle Components with React Router Functionality

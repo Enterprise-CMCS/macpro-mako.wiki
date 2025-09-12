@@ -55,8 +55,7 @@ A handler is written using the http namespace imported from `msw` and calling a 
 
 See the [msw documentation](https://mswjs.io/docs/basics/intercepting-requests) for more information on handling requests.
 
-<details>
-<summary>Here is an example of the handler using the path params:</summary>
+Here is an example of the handler using the path params:
 
 ```typescript
 import { http, HttpResponse, PathParams } from "msw";
@@ -71,10 +70,8 @@ const defaultOSMainDocumentHandler = http.get(
   },
 );
 ```
-</details>
 
-<details>
-<summary>Here is an example of the handler using the request body:</summary>
+Here is an example of the handler using the request body:
 
 >[!note]
 >Typescript will require that there is a type specified for the request body or it will complain about trying to access data within the request. The types for the `mocks` directory are contained in `index.d.ts`, add new types there.
@@ -92,7 +89,6 @@ const defaultOSMainSearchHandler = http.post<PathParams, SearchQueryBody>(
   },
 );
 ```
-</details>
 
 ### Handler Conventions
 

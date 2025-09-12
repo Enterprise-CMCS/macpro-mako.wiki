@@ -78,3 +78,46 @@ export const Withdraw1915c: Story = {
 ```
 
 ## How to Handle Components with Authentication
+
+If the component requires the user to have a certain role, you can use one of the user decorators like this:
+
+```typescript
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { asCmsRoleApprover, asHelpDesk, asStateSystemAdmin } from "../../../.storybook/decorators";
+
+import { MyComponent } from './MyComponent';
+ 
+const meta = {
+  component: MyComponent,
+} satisfies Meta<typeof MyComponent>;
+ 
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const StateUser: Story = {
+  name: "State System Admin",
+  decorators: [asStateSystemAdmin],
+};
+
+export const CmsUser: Story = {
+  name: "CMS Role Approver",
+  decorators: [asCmsRoleApprover],
+};
+
+export const HelpDeskUser: Story = {
+  name: "Help Desk User",
+  decorators: [asHelpDesk],
+};
+```
+
+These are the available user role decorators:
+- asLoggedOut
+- asStateSubmitter
+- asStateSystemAdmin
+- asDefaultCmsUser
+- asCmsReviewer
+- asCmsRoleApprover
+- asHelpDesk
+- asSystemAdmin
+
+This uses the MSW authentication handlers and mock users.

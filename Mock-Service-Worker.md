@@ -277,7 +277,8 @@ The mocks use an environment variable `MOCK_USER_USERNAME` to set the identity o
 >[!important]
 >The correct user must be set **before** rendering the component or calling the endpoint. Otherwise, it will use the default State Submitter because that is reset in the test setup `afterEach` function.
 
-**`setMockUsername`**
+<details>
+<summary><b><code>setMockUsername</code></b></summary>
 
 Used to change the value of `MOCK_USER_USERNAME`. It accepts a username, a user data object containing a Username, or null (for testing unauthenticated users). Here are some examples of it being used:
 
@@ -332,8 +333,10 @@ describe("SpasList", () => {
   // ... additional test code
 });
 ```
+</details>
 
-**`setDefaultStateSubmitter`**
+<details>
+<summary><b><code>setDefaultStateSubmitter</code></b></summary>
 
 Used to change the value of `MOCK_USER_USERNAME` to the username of the mocked State Submitter user. Most of the tests are performed as this user so the `afterEach` in the `vitest.setup.ts` files call this method to reset the test user. Here is an example of the `afterEach` in the `react-app/vitest.setup.ts`:
 
@@ -351,8 +354,10 @@ afterEach(() => {
   cleanup();
 });
 ```
+</details>
 
-**`setDefaultReviewer`**
+<details>
+<summary><b><code>setDefaultReviewer</code></b></summary>
 
 Used to change the value of `MOCK_USER_USERNAME` to the username of the mocked CMS Reviewer user. Here is an example of using it in a test:
 
@@ -382,8 +387,10 @@ describe("ActionForm", () => {
   // ... additional test code
 });
 ```
+</details>
 
-**`mockUseGetUser`**
+<details>
+<summary><b><code>mockUseGetUser</code></b></summary>
 
 Used to mock the response expected from the `UseGetUser` hook. Here is an example of using it to mock the hook:
 
@@ -410,8 +417,10 @@ describe("Timeout Modal", () => {
   // ... additional test code
 });
 ```
+</details>
 
-**`getRequestContext`**
+<details>
+<summary><b><code>getRequestContext</code></b></summary>
 
 Used to set a user context for Lambda handler events. The Lambda even requires the requestContext to determine if the user is logged in and if they have access to the data. The helper accepts a user name, a user data object with a Username, and if nothing is sent in it used the `MOCK_USER_USERNAME` environment variable if it is set. If one of those values is set, it uses the username  to create an `APIGatewayEventRequestContext`. Here is an example of using it when testing a Lambda handler:
 
@@ -445,14 +454,19 @@ describe("getItemData Handler", () => {
   // ... additional test code
 });
 ```
+</details>
 
-**`findUserByUsername`**
+<details>
+<summary><b><code>findUserByUsername</code></b></summary>
 
 Used to find a mocked user by username, if a user is not found it returns undefined.
+</details>
 
-**`convertUserAttributes`**
+<details>
+<summary><b><code>convertUserAttributes</code></b></summary>
 
 Used to convert a user data object from a UserData type to a CognitoUserAttributes type.
+</details>
 
 ### Search
 

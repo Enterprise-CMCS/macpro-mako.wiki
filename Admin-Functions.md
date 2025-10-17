@@ -115,11 +115,11 @@ If original package to be split exists in OneMAC
    }
 }
 ```
-If split package already exists in SEAtool (ex. MD-25-1235-A) and needs to be created in OneMAC
+If split package already exists in SEAtool (ex. MD-25-1235-A) and needs to be created in OneMAC. First you need to send a update "delete" message ine ONEMAC for example: **MD-25-1235-A** prior to sending this payload request:
 ```json
-{
+{ 
   "body": {
-    "id": "MD-25-1235",
+    "packageId": "MD-25-1235",
     "newPackageIdSuffix": "A",
     "changeMade": "Test change reason",
     "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. Package was split from SPA <original package ID>.",

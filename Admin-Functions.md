@@ -121,7 +121,7 @@ If split package already exists in SEAtool (ex. MD-25-1235-A) and needs to be cr
   "body": {
     "packageId": "MD-25-1235",
     "newPackageIdSuffix": "A",
-    "changeMade": "Test change reason",
+    "changeMade": "<insert Package ID> was manually added to OneMAC.",
     "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. Package was split from SPA <original package ID>.",
     "status": "Submitted",
     "submitterEmail": "[george@example.com](mailto:george@example.com)",
@@ -170,8 +170,8 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
     "proposedDate": "02/20/2025",
     "adminChangeType": "NOSO",
     "mockEvent": "app-k",
-    "changeMade": "CO-34304.R00.01 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
+    "changeMade": "<insert Package ID> was manually added to OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. <SPA/Waiver> originally submitted through <email/MACPro/WMS/MMDL/etc>."
     }
 }
 ```
@@ -190,8 +190,8 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
     "proposedDate": "02/20/2025",
     "adminChangeType": "NOSO",
     "mockEvent": "new-chip-submission",
-    "changeMade": "CO-25-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
+    "changeMade": "<insert Package ID> was manually added to OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. <SPA/Waiver> originally submitted through <email/MACPro/WMS/MMDL/etc>."
     }
 }
 ```
@@ -210,8 +210,8 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
     "proposedDate": "02/20/2025",
     "adminChangeType": "NOSO",
     "mockEvent": "new-medicaid-submission",
-    "changeMade": "CO-34-1234 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
+    "changeMade": "<insert Package ID> was manually added to OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. <SPA/Waiver> originally submitted through <email/MACPro/WMS/MMDL/etc>."
     }
 }
 ```
@@ -230,8 +230,8 @@ MMDL
      "proposedDate": "02/20/2025",
     "adminChangeType": "NOSO",
     "mockEvent": "new-chip-submission",
-    "changeMade": "OneMAC Admin has added a package to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-    "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
+    "changeMade": "<insert Package ID> was manually added to OneMAC. Contact your CPOC to verify the initial submission documents.",
+    "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. <SPA/Waiver> originally submitted through <email/MACPro/WMS/MMDL/etc>."
     }
 }
 ```

@@ -73,8 +73,8 @@ The package you want to recover + "-del" at the end of it.
      "packageId": "MD-25-6738",
      "action": "update-id",
      "updatedId": "MD-25-6739",
-     "changeMade": "ID changed from MD-25-6738 to MD-25-6739",
-     "changeReason": "UPDATE 03/11/2024 - Per OY2-00000, desired SPA id change from MD-25-6738 to MD-25-6739."
+     "changeMade": "SPA ID changed from <OLD ID> to <NEW ID>",
+     "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>. (obviously if the change is something other than package ID, then the change reason should say so. "
    }
 }
 ```
@@ -110,7 +110,7 @@ If original package to be split exists in OneMAC
 {
    "body": {
      "packageId": "MD-25-9999",
-     "changeMade": "MD-25-9999-A added to OneMAC. Package not originally submitted in OneMAC. At this time, the attachments for this package are unavailable in this system. Contact your CPOC to verify the initial submission documents.",
+     "changeMade": "<insert Package ID> was manually added to OneMAC.",
      "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. Package was split from SPA <original package ID>."
    }
 }
@@ -150,8 +150,8 @@ Note: Only should be used with Medicaid SPA's. This function will programmatical
      "proposedDate": "02/20/2025",
      "adminChangeType": "NOSO",
      "mockEvent": "capitated-initial",
-     "changeMade": "MD-2333.R00.00 added to OneMAC. Package not originally submitted in OneMAC. Contact your CPOC to verify the initial submission documents.",
-     "changeReason": "This package ID change was made per authorization from <CMS person who authorized this> because <reason>."
+     "changeMade": "<insert Package ID> was manually added to OneMAC. Contact your CPOC to verify the initial submission documents.",
+     "changeReason": "This package was added to OneMAC per authorization from <CMS person who authorized this>. <SPA/Waiver> originally submitted through <email/MACPro/WMS/MMDL/etc>."
     }
 }
 ```

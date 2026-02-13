@@ -50,7 +50,9 @@ These functions are located in lib/lambda in the codebase.
 {
    "body": {
     "packageId": "MD-9276.R00.01",
-    "action": "delete"
+    "action": "delete",
+    "changeMade": "<SPA ID> deleted",
+    "changeReason": "This package deletion was made per authorization from <CMS person who authorized this> because <reason>. "
    }
 }
 ```
@@ -61,7 +63,9 @@ The package you want to recover + "-del" at the end of it.
 {
    "body": {
     "packageId": "MD-9276.R00.01-del",
-    "action": "recover"
+    "action": "recover",
+    "changeMade": "<SPA ID> package was recovered",
+    "changeReason": "This <package ID> recovery was made per authorization from <CMS person who authorized this> because <reason>. "
    }
 }
 ```

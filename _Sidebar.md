@@ -24,6 +24,7 @@
 * [[GitHub Workflows]]
 * [[Coding Style]]
 * [[Developer Workflow]]
+* [[Graphify-Setup-&-Usage]]
 * [[Branching Strategy]]
 * [[Pull Requests]]
 * [[Services]]

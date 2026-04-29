@@ -1,5 +1,8 @@
 Graphify helps generate a semantic map of the codebase, making it easier to understand relationships between modules, services, and functions. This is useful for onboarding, debugging, and working with AI-assisted tools—providing instant, 71.5x more token-efficient context for AI assistants. For more details refer [graphify official docs](https://github.com/safishamsi/graphify).
 
+After setup, the assistant reads graphify-out/GRAPH_REPORT.md and uses the generated graph instead of scanning or grepping raw files—resulting in faster, more accurate, and token-efficient responses.
+
+
 This guide covers a quick setup and the basic commands needed to get started.
 
 ## Prerequisites
@@ -53,5 +56,3 @@ graphify . --update
 ```
 graphify check-update ./lib
 ```
-
-After setup, the assistant reads graphify-out/GRAPH_REPORT.md and uses the generated graph instead of scanning or grepping raw files—resulting in faster, more accurate, and token-efficient responses.

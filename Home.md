@@ -36,6 +36,10 @@ You can view and download a list of all aws resources this project uses for high
 
 ---
 
-#### Contributions to the Wiki
+## OneMAC to SMART
 
-Given the ever-evolving specifications of an active project, this Wiki is always a work in progress. If you have extra time, you're more than welcome to contribute!
+The Architecture for the connectio to smart illustrated the design of 
+
+<img width="1377" height="768" alt="image" src="https://github.com/user-attachments/assets/f3d9b50a-9876-41ea-a247-40baad9bf8ec" />
+
+

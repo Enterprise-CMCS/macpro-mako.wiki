@@ -1,6 +1,6 @@
 # OneMAC Complete AWS Environment Contingency Plan
 
-Related: [[Complete AWS Environment Restore]] · Source in repo: [docs/contigency-plan_onemac/Mako-Complete-AWS-Environment-Contingency-Plan.md](https://github.com/Enterprise-CMCS/macpro-mako/blob/main/docs/contigency-plan_onemac/Mako-Complete-AWS-Environment-Contingency-Plan.md) · ISCP package draft: [rewrite DOCX](https://github.com/Enterprise-CMCS/macpro-mako/blob/main/docs/contigency-plan_onemac/rewrite/OneMAC_Information_System_Contingency_Plan_(ISCP)_20260831_171129.docx)
+Related: [[Complete AWS Environment Restore]]
 
 ## Document Control
 
@@ -10,7 +10,7 @@ Related: [[Complete AWS Environment Restore]] · Source in repo: [docs/contigenc
 | Technical owner | OneMAC engineering team |
 | Approval authority | CMS/MACPro application owner and authorized change approver |
 | Classification | Internal operational contingency plan; do not add credentials or secret values |
-| Source of truth | The approved GitHub repository and this plan |
+| Source of truth | This wiki page, with application code and CDK in the approved GitHub repository |
 | Execution record | Approved incident or change record for each restored stage |
 
 Record the repository revision, incident identifier, operators, approvers, start and end times, affected stages, validation evidence, and final sign-off in the incident or change record. Commands in this plan use placeholders and must not be amended with credentials.

@@ -1,6 +1,6 @@
 # Complete AWS Environment Restore
 
-Related: [[OneMAC Complete AWS Environment Contingency Plan]] · Source in repo: [docs/contigency-plan_onemac/complete-aws-environment-restore.md](https://github.com/Enterprise-CMCS/macpro-mako/blob/main/docs/contigency-plan_onemac/complete-aws-environment-restore.md)
+Related: [[OneMAC Complete AWS Environment Contingency Plan]]
 
 ## Document Control
 
@@ -11,7 +11,7 @@ Related: [[OneMAC Complete AWS Environment Contingency Plan]] · Source in repo:
 | Approval authority | CMS/MACPro application owner and authorized change approver |
 | Classification | Internal operational runbook; do not add credentials or secret values |
 | Review cadence | At least annually and after material infrastructure, recovery, or retention changes |
-| Source of truth | The approved GitHub repository and this runbook |
+| Source of truth | This wiki page, with application code and CDK in the approved GitHub repository |
 | Execution record | Approved incident or change record for each restored stage |
 
 Record the repository revision, incident identifier, operators, approvers, start and end times, affected stages, validation evidence, and final sign-off in the incident or change record. Commands in this runbook use placeholders and must not be amended with credentials.

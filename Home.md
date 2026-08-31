@@ -34,6 +34,13 @@ We programmatically publish a set of Development metrics that align to the DevOp
 
 You can view and download a list of all aws resources this project uses for higher environments [here](https://enterprise-cmcs.github.io/macpro-mako/metrics/aws).
 
+## Contingency and restore
+
+Operational guidance for rebuilding the OneMAC / Mako AWS environment after loss of deployed infrastructure:
+
+- [[OneMAC Complete AWS Environment Contingency Plan]]
+- [[Complete AWS Environment Restore]]
+
 ---
 
 ## OneMAC to SMART
